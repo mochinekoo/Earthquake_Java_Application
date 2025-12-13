@@ -5,11 +5,13 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuItem;
+import javafx.scene.image.ImageView;
 
 public class WindowController {
 
     public Menu fileMenu;
     public MenuItem closeMenuItem;
+    public ImageView windowViewImage;
 
     @FXML
     private void onMenuClick(ActionEvent event) {

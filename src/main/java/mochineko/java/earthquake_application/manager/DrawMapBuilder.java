@@ -73,8 +73,6 @@ public class DrawMapBuilder {
         Graphics2D graphics = (Graphics2D) buildImage.getGraphics();
         graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON); //アンチエイリアシング
         addCredit(buildImage);
-
-        ImageIO.write(buildImage, "png", new File("tsunami.png"));
         return buildImage;
     }
 
