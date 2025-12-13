@@ -10,7 +10,11 @@ import javafx.scene.image.ImageView;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.image.WritableImage;
 import javafx.stage.Stage;
+import mochineko.java.earthquake_application.api.P2PTsunamiAPI;
 import mochineko.java.earthquake_application.manager.DrawMapBuilder;
+import mochineko.java.earthquake_application.status.TsunamiGrade;
+import org.checkerframework.checker.nullness.qual.Nullable;
+import org.geotools.api.filter.Filter;
 import org.geotools.api.filter.FilterFactory;
 import org.geotools.api.filter.expression.PropertyName;
 import org.geotools.factory.CommonFactoryFinder;
@@ -21,8 +25,8 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.io.PipedInputStream;
-import java.util.Arrays;
-import java.util.Map;
+import java.util.*;
+import java.util.List;
 
 public class Main extends Application {
 
@@ -35,26 +39,30 @@ public class Main extends Application {
         stage.setScene(scene);
         stage.show();
         WindowController controller = fxmlLoader.getController();
+        controller.rightRec.heightProperty().bind(controller.stackPane.heightProperty());
 
         new Thread(() -> {
             FilterFactory filter_factory = CommonFactoryFinder.getFilterFactory();
             PropertyName nameProperty = filter_factory.property("name".trim());
             try {
-                BufferedImage image = DrawMapBuilder.createCustomTsunamiMap(null,
-                        Map.of(
-                                Color.YELLOW,
-                                Arrays.asList(
-                                        filter_factory.equals(nameProperty, filter_factory.literal("宮城県".trim())),
-                                        filter_factory.equals(nameProperty, filter_factory.literal("岩手県".trim())),
-                                        filter_factory.equals(nameProperty, filter_factory.literal("北海道太平洋沿岸東部".trim()))
-                                ),
-                                Color.RED,
-                                Arrays.asList(
-                                        filter_factory.equals(nameProperty, filter_factory.literal("北海道太平洋沿岸中部".trim())),
-                                        filter_factory.equals(nameProperty, filter_factory.literal("青森県太平洋沿岸".trim()))
-                                )
-                        )
-                );
+                P2PTsunamiAPI p2PTsunamiAPI = P2PTsunamiAPI.getRawJson()[1];
+                @Nullable Map<TsunamiGrade, List<P2PTsunamiAPI.Area>> areaMap = p2PTsunamiAPI.getTsunamiGradeAreas();
+
+                Map<Color, List<Filter>> drawColorMap = new HashMap<>();
+                for (Map.Entry<TsunamiGrade, List<P2PTsunamiAPI.Area>> entry : areaMap.entrySet()) {
+                    TsunamiGrade key = entry.getKey();
+                    List<P2PTsunamiAPI.Area> value = entry.getValue();
+                    if (!drawColorMap.containsKey(key.getColor())) {
+                        drawColorMap.put(key.getColor(), new ArrayList<>());
+                    }
+
+                    for (P2PTsunamiAPI.Area area : value) {
+                        drawColorMap.get(key.getColor()).add(filter_factory.equals(nameProperty, filter_factory.literal(area.getName().trim())));
+                    }
+                }
+
+                BufferedImage image = DrawMapBuilder.createCustomTsunamiMap(null, drawColorMap);
+
                 File file = new File("tsunami.png");
                 //ImageIO.write(image, "png", file);
                 Platform.runLater(() -> {
@@ -68,8 +76,8 @@ public class Main extends Application {
 
                     controller.windowViewImage.setImage(new ImageView(wr).getImage());
                     controller.windowViewImage.setPreserveRatio(true);
-                    controller.windowViewImage.fitWidthProperty().bind(scene.widthProperty());
-                    controller.windowViewImage.fitHeightProperty().bind(scene.heightProperty());
+                    controller.windowViewImage.fitWidthProperty().bind(controller.stackPane.widthProperty().subtract(controller.rightRec.widthProperty()));
+                    controller.windowViewImage.fitHeightProperty().bind(controller.stackPane.heightProperty().subtract(controller.rightRec.heightProperty()));
                 });
             } catch (IOException e) {
                 throw new RuntimeException(e);

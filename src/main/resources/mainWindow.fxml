@@ -7,6 +7,8 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mochineko.java.earthquake_application.WindowController">
    <children>
@@ -17,11 +19,20 @@
             </Menu>
         </menus>
       </MenuBar>
-      <StackPane prefHeight="150.0" prefWidth="200.0">
+      <StackPane prefHeight="150.0" prefWidth="200.0" fx:id="stackPane">
          <children>
-            <ImageView fx:id="windowViewImage" fitHeight="374.0" fitWidth="345.0" StackPane.alignment="CENTER_LEFT" />
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#b9c1c9" height="374.0" stroke="BLACK" strokeType="INSIDE" width="255.0" StackPane.alignment="CENTER_RIGHT" />
+            <ImageView fitHeight="376.0" fitWidth="368.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER_LEFT" fx:id="windowViewImage"/>
+      
+             <StackPane alignment="CENTER_RIGHT" StackPane.alignment="CENTER_RIGHT">
+                 <Rectangle fx:id="rightRec" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="376.0" stroke="BLACK" strokeType="INSIDE" width="234.0" />
+                 <Text fill="WHITE" stroke="BLACK" strokeType="OUTSIDE" strokeWidth="0.0" text="津波情報" wrappingWidth="232.0" StackPane.alignment="TOP_RIGHT">
+                  <font>
+                     <Font name="LINE Seed JP_TTF Bold" size="12.0" />
+                  </font>
+               </Text>
+             </StackPane>
          </children>
       </StackPane>
+
    </children>
 </VBox>

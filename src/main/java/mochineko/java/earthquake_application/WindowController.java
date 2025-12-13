@@ -6,12 +6,16 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuItem;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Rectangle;
 
 public class WindowController {
 
     public Menu fileMenu;
     public MenuItem closeMenuItem;
     public ImageView windowViewImage;
+    public StackPane stackPane;
+    public Rectangle rightRec;
 
     @FXML
     private void onMenuClick(ActionEvent event) {
