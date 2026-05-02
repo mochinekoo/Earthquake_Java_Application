@@ -15,7 +15,6 @@ public class WindowController {
     public MenuItem closeMenuItem;
     public ImageView windowViewImage;
     public StackPane stackPane;
-    public Rectangle rightRec;
 
     @FXML
     private void onMenuClick(ActionEvent event) {

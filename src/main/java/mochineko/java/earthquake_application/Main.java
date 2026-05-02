@@ -39,7 +39,6 @@ public class Main extends Application {
         stage.setScene(scene);
         stage.show();
         WindowController controller = fxmlLoader.getController();
-        controller.rightRec.heightProperty().bind(controller.stackPane.heightProperty());
 
         new Thread(() -> {
             FilterFactory filter_factory = CommonFactoryFinder.getFilterFactory();
@@ -64,7 +63,7 @@ public class Main extends Application {
                 BufferedImage image = DrawMapBuilder.createCustomTsunamiMap(null, drawColorMap);
 
                 File file = new File("tsunami.png");
-                //ImageIO.write(image, "png", file);
+                ImageIO.write(image, "png", file);
                 Platform.runLater(() -> {
                     WritableImage wr = new WritableImage(image.getWidth(), image.getHeight());
                     PixelWriter pw = wr.getPixelWriter();
@@ -76,8 +75,6 @@ public class Main extends Application {
 
                     controller.windowViewImage.setImage(new ImageView(wr).getImage());
                     controller.windowViewImage.setPreserveRatio(true);
-                    controller.windowViewImage.fitWidthProperty().bind(controller.stackPane.widthProperty().subtract(controller.rightRec.widthProperty()));
-                    controller.windowViewImage.fitHeightProperty().bind(controller.stackPane.heightProperty().subtract(controller.rightRec.heightProperty()));
                 });
             } catch (IOException e) {
                 throw new RuntimeException(e);
