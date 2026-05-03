@@ -13,6 +13,7 @@ import javafx.stage.Stage;
 import mochineko.java.earthquake_application.api.P2PTsunamiAPI;
 import mochineko.java.earthquake_application.manager.DrawMapBuilder;
 import mochineko.java.earthquake_application.status.TsunamiGrade;
+import mochineko.java.earthquake_application.window.TsunamiInfoWindow;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.geotools.api.filter.Filter;
 import org.geotools.api.filter.FilterFactory;
@@ -39,6 +40,9 @@ public class Main extends Application {
         stage.setScene(scene);
         stage.show();
         WindowController controller = fxmlLoader.getController();
+        controller.windowViewImage.fitWidthProperty().bind(scene.widthProperty());
+        controller.windowViewImage.fitHeightProperty().bind(scene.heightProperty());
+        new TsunamiInfoWindow(stage);
 
         new Thread(() -> {
             FilterFactory filter_factory = CommonFactoryFinder.getFilterFactory();

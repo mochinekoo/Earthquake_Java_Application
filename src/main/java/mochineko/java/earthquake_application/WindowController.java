@@ -14,7 +14,6 @@ public class WindowController {
     public Menu fileMenu;
     public MenuItem closeMenuItem;
     public ImageView windowViewImage;
-    public StackPane stackPane;
 
     @FXML
     private void onMenuClick(ActionEvent event) {

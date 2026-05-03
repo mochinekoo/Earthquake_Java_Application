@@ -3,8 +3,8 @@
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -19,23 +19,16 @@
             </Menu>
         </menus>
       </MenuBar>
-      <StackPane fx:id="stackPane" VBox.vgrow="ALWAYS">
+        <Text stroke="BLACK" strokeType="OUTSIDE" strokeWidth="0.0" text="津波情報" wrappingWidth="232.0">
+         <font>
+            <Font name="LINE Seed JP_TTF Bold" size="12.0" />
+         </font>
+      </Text>
+      <AnchorPane>
          <children>
-            <ScrollPane prefHeight="200.0" prefWidth="200.0" StackPane.alignment="CENTER_RIGHT">
-               <content>
-            
-                   <StackPane alignment="CENTER_RIGHT">
-                       <Text stroke="BLACK" strokeType="OUTSIDE" strokeWidth="0.0" text="津波情報" wrappingWidth="232.0" StackPane.alignment="TOP_LEFT">
-                        <font>
-                           <Font name="LINE Seed JP_TTF Bold" size="12.0" />
-                        </font>
-                     </Text>
-                     <ImageView fx:id="windowViewImage" fitHeight="342.0" fitWidth="583.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER_LEFT" />
-                   </StackPane>
-               </content>
-            </ScrollPane>
+            <ImageView fx:id="windowViewImage" fitHeight="342.0" fitWidth="583.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER_LEFT" VBox.vgrow="ALWAYS" />
          </children>
-      </StackPane>
+      </AnchorPane>
 
    </children>
 </VBox>
