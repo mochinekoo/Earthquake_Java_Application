@@ -48,7 +48,7 @@ public class Main extends Application {
             FilterFactory filter_factory = CommonFactoryFinder.getFilterFactory();
             PropertyName nameProperty = filter_factory.property("name".trim());
             try {
-                P2PTsunamiAPI p2PTsunamiAPI = P2PTsunamiAPI.getRawJson()[1];
+                P2PTsunamiAPI p2PTsunamiAPI = P2PTsunamiAPI.getAPI()[0];
                 @Nullable Map<TsunamiGrade, List<P2PTsunamiAPI.Area>> areaMap = p2PTsunamiAPI.getTsunamiGradeAreas();
 
                 Map<Color, List<Filter>> drawColorMap = new HashMap<>();
