@@ -59,4 +59,8 @@ public enum EarthquakeScaleType {
         return color;
     }
 
+    public javafx.scene.paint.Color getPaintColor() {
+        return javafx.scene.paint.Color.color((double) color.getRed() / 255, (double) color.getGreen() / 255, (double) color.getBlue() / 255, (double) color.getAlpha() / 255);
+    }
+
 }

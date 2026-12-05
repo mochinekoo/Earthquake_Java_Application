@@ -13,6 +13,7 @@ import mochineko.java.earthquake_application.api.P2PEarthquakeAPI;
 import mochineko.java.earthquake_application.manager.DrawMapBuilder;
 import mochineko.java.earthquake_application.status.EarthquakeScaleType;
 import mochineko.java.earthquake_application.status.TsunamiGrade;
+import mochineko.java.earthquake_application.window.EarthquakeHistoryWindow;
 import mochineko.java.earthquake_application.window.TsunamiInfoWindow;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.geotools.api.filter.Filter;
@@ -47,6 +48,7 @@ public class Main extends Application {
         controller.windowViewImage.fitWidthProperty().bind(scene.widthProperty());
         controller.windowViewImage.fitHeightProperty().bind(scene.heightProperty());
         new TsunamiInfoWindow(stage);
+        new EarthquakeHistoryWindow(stage);
 
         new Thread(() -> {
             long t = System.nanoTime();
