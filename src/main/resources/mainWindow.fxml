@@ -17,6 +17,9 @@
             <Menu fx:id="fileMenu" mnemonicParsing="false" text="ファイル">
                 <MenuItem fx:id="closeMenuItem" mnemonicParsing="false" onAction="#onMenuClick" text="閉じる" />
             </Menu>
+            <Menu fx:id="helpMenu" mnemonicParsing="false" text="ヘルプ">
+                <MenuItem fx:id="aboutMenuItem" mnemonicParsing="false" onAction="#onMenuClick" text="このアプリについて" />
+            </Menu>
         </menus>
       </MenuBar>
         <Text stroke="BLACK" strokeType="OUTSIDE" strokeWidth="0.0" text="津波情報" wrappingWidth="232.0">
