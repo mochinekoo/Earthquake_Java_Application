@@ -2,9 +2,13 @@ package mochineko.java.earthquake_application;
 
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.event.EventType;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.CheckMenuItem;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.MenuItem;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.image.WritableImage;
@@ -122,6 +126,18 @@ public class Main extends Application {
 
         stage.setOnCloseRequest(event -> {
             System.exit(0);
+        });
+
+        ContextMenu contextMenu = new ContextMenu();
+        CheckMenuItem menuHideCheck = new CheckMenuItem("メニューを非表示");
+        menuHideCheck.setOnAction(a -> {
+            controller.MenuBar.setVisible(!menuHideCheck.isSelected());
+            controller.MenuBar.setManaged(!menuHideCheck.isSelected());
+        });
+        contextMenu.getItems().add(menuHideCheck);
+
+        scene.setOnContextMenuRequested(event -> {
+            contextMenu.show(scene.getWindow(), event.getScreenX(), event.getScreenY());
         });
     }
 

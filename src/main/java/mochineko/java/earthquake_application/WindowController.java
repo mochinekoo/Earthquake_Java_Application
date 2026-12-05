@@ -2,10 +2,7 @@ package mochineko.java.earthquake_application;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
-import javafx.scene.control.Menu;
-import javafx.scene.control.MenuItem;
+import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
@@ -17,6 +14,7 @@ public class WindowController {
     public ImageView windowViewImage;
     public Menu helpMenu;
     public MenuItem aboutMenuItem;
+    public MenuBar MenuBar;
 
     @FXML
     private void onMenuClick(ActionEvent event) {
