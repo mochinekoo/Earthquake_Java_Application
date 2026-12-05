@@ -1,3 +1,9 @@
+/.idea/
+.mvn/
+*.png
+/src/main/resources/GIS
+
+
 target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
