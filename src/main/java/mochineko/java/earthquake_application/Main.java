@@ -119,6 +119,10 @@ public class Main extends Application {
                 throw new RuntimeException(e);
             }
         }).start();
+
+        stage.setOnCloseRequest(event -> {
+            System.exit(0);
+        });
     }
 
     public static void main(String[] args) {
