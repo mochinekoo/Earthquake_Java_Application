@@ -5,6 +5,7 @@ import org.geotools.api.data.SimpleFeatureSource;
 import org.geotools.api.filter.Filter;
 import org.geotools.api.style.*;
 import org.geotools.api.style.Stroke;
+import org.geotools.data.DataUtilities;
 import org.geotools.data.shapefile.ShapefileDataStore;
 import org.geotools.data.simple.SimpleFeatureCollection;
 import org.geotools.geometry.iso.io.wkt.Coordinate;
@@ -17,16 +18,22 @@ import org.geotools.renderer.lite.RendererUtilities;
 import org.geotools.renderer.lite.StreamingRenderer;
 import org.geotools.styling.StyleBuilder;
 
+import javax.imageio.ImageIO;
 import java.awt.*;
+import java.awt.Font;
+import java.awt.font.GlyphVector;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Point2D;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 
 public class MapBuilder {
+
+    public record MapImage(BufferedImage image, double latitude, double longitude, int width, int height) {}
 
     //マップ情報
     private SimpleFeatureSource featureSource;
@@ -35,8 +42,9 @@ public class MapBuilder {
     private ReferencedEnvelope envelope;
 
     //画像情報
-    private int width;
-    private int height;
+    private final List<MapImage> mapImageList = new ArrayList<>();
+    private final int width;
+    private final int height;
     private BufferedImage image;
     private Graphics2D graphics;
 
@@ -62,6 +70,20 @@ public class MapBuilder {
         }
     }
 
+    public MapBuilder(SimpleFeatureSource source, int width, int height) {
+        try {
+            this.featureSource = source;
+            this.map = new MapContent();
+            this.map_featureCollection = source.getFeatures();
+            this.image = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+            this.graphics = image.createGraphics();
+            this.width = width;
+            this.height = height;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public MapBuilder addStroke(Color color, float thickness, Filter filter) {
         if (filter != null) {
             map.addLayer(new FeatureLayer(getMapFeatureCollection(filter), createLineStyle(color, thickness)));
@@ -80,6 +102,31 @@ public class MapBuilder {
             map.addLayer(new FeatureLayer(featureSource, createStyle(null, 0f, color, opacity)));
         }
         return this;
+    }
+
+    public MapBuilder addImage(File file, float latitude, float longitude) {
+        try {
+            BufferedImage addImage = ImageIO.read(file);
+            mapImageList.add(new MapImage(
+                    addImage, latitude, longitude, (int) (addImage.getWidth()), (int) (addImage.getHeight())
+            ));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return this;
+    }
+
+    private void drawImage() {
+        if (mapImageList.isEmpty()) return;
+
+        AffineTransform affineTransform = RendererUtilities.worldToScreenTransform(envelope, new Rectangle(width, height));
+
+        for (MapImage mapImage : mapImageList) {
+            Point2D point2D = affineTransform.transform(new Point2D.Double(mapImage.longitude(), mapImage.latitude), null);
+            int x = (int) Math.round(point2D.getX() - mapImage.width() / 2.0f);
+            int y = (int) Math.round(point2D.getY() - mapImage.height() / 2.0f);
+            graphics.drawImage(mapImage.image(), x, y, mapImage.width(), mapImage.height(), null);
+        }
     }
 
     public MapBuilder setDrawArea(List<ReferencedEnvelope> drawAreas) {
@@ -108,6 +155,10 @@ public class MapBuilder {
         return image;
     }
 
+    public ReferencedEnvelope getEnvlope() {
+        return envelope;
+    }
+
     public MapBuilder setEnvelope(ReferencedEnvelope envelope) {
         this.envelope = envelope;
         System.out.println(featureSource.getName() + ":" + envelope);
@@ -122,6 +173,8 @@ public class MapBuilder {
         GTRenderer renderer = new StreamingRenderer();
         renderer.setMapContent(map);
         renderer.paint(graphics, new Rectangle(width, height), envelope);
+
+        drawImage();
 
         return image;
     }
@@ -159,7 +212,11 @@ public class MapBuilder {
 
     public static Style createStyle(Color stroke_color, float stroke_thickness, Color fill_color, float fill_opacity) {
         StyleBuilder style_builder = new StyleBuilder();
-        Stroke stroke = style_builder.createStroke(stroke_color, stroke_thickness);
+
+        Stroke stroke = null;
+        if (stroke_color != null) {
+            stroke = style_builder.createStroke(stroke_color, stroke_thickness);
+        }
         Fill fill = style_builder.createFill(fill_color, fill_opacity);
         PolygonSymbolizer symbolizer = style_builder.createPolygonSymbolizer(stroke, fill);
         Rule rule = style_builder.createRule(symbolizer);
@@ -172,15 +229,42 @@ public class MapBuilder {
     public static SimpleFeatureSource getFileFeatureSource(File file) throws IOException {
         ShapefileDataStore store = (ShapefileDataStore) FileDataStoreFinder.getDataStore(file);
         store.setCharset(StandardCharsets.UTF_8);
-        return store.getFeatureSource();
+        SimpleFeatureCollection all = store.getFeatureSource().getFeatures();
+        return DataUtilities.source(DataUtilities.collection(all));
     }
 
     public static ReferencedEnvelope getAreaEnvelope(SimpleFeatureSource source, Filter filter) throws IOException {
         if (filter != null) {
             SimpleFeatureCollection features = source.getFeatures(filter);
-            System.out.println(source.getName().toString());
+            System.out.println(features.getBounds());
             return features.getBounds();
         }
         return source.getBounds();
     }
+
+    public static void addCredit(BufferedImage bufferedImage, String creditText) {
+        final float STROKE_SIZE = 3.0f;
+        final int TEXT_SIZE = 15;
+
+        Graphics2D graphics = (Graphics2D) bufferedImage.getGraphics();
+
+        String[] createSplit = creditText.split("\n");
+        int startY = 50;
+
+        for (int i = 0; i < createSplit.length; i++) {
+            String split = createSplit[i];
+            Font font = new Font("SansSerif", Font.PLAIN, TEXT_SIZE);
+            GlyphVector glyphVector = font.createGlyphVector(graphics.getFontRenderContext(), split);
+            //bufferedImage.getWidth() - (TEXT_SIZE * split.length())
+            Shape outlineShape = glyphVector.getOutline(10, startY + (TEXT_SIZE * i));
+            graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            graphics.setColor(Color.BLACK); //縁は黒色
+            graphics.setStroke(new BasicStroke(STROKE_SIZE)); //ふち取りのサイズを決定する
+            graphics.draw(outlineShape); //ふち取りのみを描画する
+            graphics.setColor(Color.WHITE); //文字の色は白
+            graphics.fill(outlineShape); //文字を埋める
+        }
+
+    }
+
 }

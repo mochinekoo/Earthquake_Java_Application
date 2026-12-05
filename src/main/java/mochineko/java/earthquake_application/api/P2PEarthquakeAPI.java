@@ -12,9 +12,9 @@ import java.net.URL;
 import java.net.http.HttpClient;
 import java.net.http.WebSocket;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
+import mochineko.java.earthquake_application.status.EarthquakeScaleType;
 import org.jetbrains.annotations.Nullable;
 import javax.net.ssl.HttpsURLConnection;
 
@@ -111,7 +111,7 @@ public class P2PEarthquakeAPI {
 
     public static JsonArray getRawJson() {
         try {
-            URL url = new URL("https://api.p2pquake.net/v2/history");
+            URL url = new URL("https://api.p2pquake.net/v2/history?codes=551&codes=552&codes=556");
             HttpsURLConnection con = (HttpsURLConnection)url.openConnection();
             con.setRequestMethod("GET");
             BufferedReader in = new BufferedReader(new InputStreamReader(con.getInputStream(), StandardCharsets.UTF_8));
@@ -141,6 +141,51 @@ public class P2PEarthquakeAPI {
                     Main.APP_LOGGER.warning("地震速報APIの接続に失敗しました。");
                     return null;
                 });
+    }
+
+    /**
+     * 震度ごとの観測地点のデータです。
+     * @return {@link Map} で返します。
+     */
+    @Nullable
+    public Map<EarthquakeScaleType, List<EarthquakePointData>> getScaleMap() {
+        Map<EarthquakeScaleType, List<EarthquakePointData>> map = new TreeMap<>(Comparator.comparingInt(EarthquakeScaleType::getP2PRawData));
+        for (EarthquakePointData point : points) {
+            if (!map.containsKey(point.getScaleType())) {
+                map.put(point.getScaleType(), new ArrayList<>());
+            }
+            List<EarthquakePointData> list = map.get(point.getScaleType());
+            list.add(point);
+        }
+        return map;
+    }
+
+    /**
+     * 震度ごと+都道府県ごとのデータです。
+     * @return {@link Map} で返します。
+     */
+    @Nullable
+    public Map<EarthquakeScaleType, Map<String, List<EarthquakePointData>>> getScalePrefMap() {
+        Map<EarthquakeScaleType, Map<String, List<EarthquakePointData>>> map = new TreeMap<>(Comparator.comparingInt(EarthquakeScaleType::getP2PRawData).reversed());
+
+        var scaleMap = getScaleMap();
+        for (var entry : scaleMap.entrySet()) {
+            var scale = entry.getKey();
+            if (!map.containsKey(scale)) {
+                map.put(scale, new TreeMap<>());
+            }
+            var pointList = entry.getValue();
+            for (var point : pointList) {
+                var prefMapData = map.get(scale);
+                var pref = point.getPref();
+                if (!prefMapData.containsKey(pref)) {
+                    prefMapData.put(pref, new ArrayList<>());
+                }
+                var prefPointData = prefMapData.get(pref);
+                prefPointData.add(point);
+            }
+        }
+        return map;
     }
 
     public EarthquakeInfoData getEarthquake() {

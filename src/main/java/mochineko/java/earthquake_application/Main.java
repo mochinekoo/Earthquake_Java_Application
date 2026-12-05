@@ -5,13 +5,13 @@ import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.image.WritableImage;
 import javafx.stage.Stage;
-import mochineko.java.earthquake_application.api.P2PTsunamiAPI;
+import mochineko.java.earthquake_application.api.P2PEarthquakeAPI;
 import mochineko.java.earthquake_application.manager.DrawMapBuilder;
+import mochineko.java.earthquake_application.status.EarthquakeScaleType;
 import mochineko.java.earthquake_application.status.TsunamiGrade;
 import mochineko.java.earthquake_application.window.TsunamiInfoWindow;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -25,14 +25,18 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.io.PipedInputStream;
 import java.util.*;
 import java.util.List;
+import java.util.logging.Logger;
 
 public class Main extends Application {
 
+    public static final Logger APP_LOGGER = Logger.getLogger("EarthquakeApp");
+    private static final FilterFactory filter_factory = CommonFactoryFinder.getFilterFactory();
+
     @Override
     public void start(Stage stage) throws IOException {
+        DrawMapBuilder.Init();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/mainWindow.fxml"));
         Parent parent = fxmlLoader.load();
         Scene scene = new Scene(parent, 320, 240);
@@ -45,29 +49,58 @@ public class Main extends Application {
         new TsunamiInfoWindow(stage);
 
         new Thread(() -> {
-            FilterFactory filter_factory = CommonFactoryFinder.getFilterFactory();
-            PropertyName nameProperty = filter_factory.property("name".trim());
+            long t = System.nanoTime();
+            PropertyName nameProperty = filter_factory.property("regionname".trim());
+            Set<String> prefSet = new LinkedHashSet<>();
+            P2PEarthquakeAPI api = P2PEarthquakeAPI.GetAPI().get(0);
             try {
-                P2PTsunamiAPI p2PTsunamiAPI = P2PTsunamiAPI.getAPI()[0];
-                @Nullable Map<TsunamiGrade, List<P2PTsunamiAPI.Area>> areaMap = p2PTsunamiAPI.getTsunamiGradeAreas();
-
+                var earthquake1 = api.getEarthquake();
+                var hy = earthquake1.getHypocenter();
                 Map<Color, List<Filter>> drawColorMap = new HashMap<>();
-                for (Map.Entry<TsunamiGrade, List<P2PTsunamiAPI.Area>> entry : areaMap.entrySet()) {
-                    TsunamiGrade key = entry.getKey();
-                    List<P2PTsunamiAPI.Area> value = entry.getValue();
-                    if (!drawColorMap.containsKey(key.getColor())) {
-                        drawColorMap.put(key.getColor(), new ArrayList<>());
+                for (var entry : api.getScaleMap().entrySet()) {
+                    EarthquakeScaleType scaleType = entry.getKey();
+
+                    if (!drawColorMap.containsKey(scaleType.getColor())) {
+                        drawColorMap.put(scaleType.getColor(), new ArrayList<>());
                     }
 
-                    for (P2PTsunamiAPI.Area area : value) {
-                        drawColorMap.get(key.getColor()).add(filter_factory.equals(nameProperty, filter_factory.literal(area.getName().trim())));
+                    for (var point : entry.getValue()) {
+                        var colorFilter = drawColorMap.get(scaleType.getColor());
+                        String pref = point.getPref();
+                        String addr = point.getAddr();
+                        String addrSplit = "";
+                        if (addr.contains("市")) {
+                            addrSplit = addr.substring(0, addr.indexOf("市") + 1);
+                        }
+                        else if (addr.contains("町")) {
+                            addrSplit = addr.substring(0, addr.indexOf("町") + 1);
+                        }
+                        else if (addr.contains("村")) {
+                            addrSplit = addr.substring(0, addr.indexOf("村") + 1);
+                        }
+                        else if (addr.contains("区")) {
+                            addrSplit = addr.substring(0, addr.indexOf("区") + 1);
+                        }
+                        String format = (pref + addrSplit).trim();
+                        prefSet.add(pref.trim());
+
+                        System.out.println(pref + "\n" + addr + "\n" + addrSplit + "\n" + format);
+
+                        colorFilter.add(filter_factory.equals(nameProperty, filter_factory.literal(format)));
                     }
                 }
 
-                BufferedImage image = DrawMapBuilder.createCustomTsunamiMap(null, drawColorMap);
-
+                List<Filter> filterList = prefSet.stream()
+                        .<Filter>map(p -> filter_factory.equals(filter_factory.property("name"), filter_factory.literal(p)))
+                        .toList();
+                var image = DrawMapBuilder.createCityMap(filterList, drawColorMap, hy.getLatitude(), hy.getLongitude());
                 File file = new File("tsunami.png");
                 ImageIO.write(image, "png", file);
+
+                //ByteArrayOutputStream os = new ByteArrayOutputStream();
+                //ImageIO.write(image, "png", os);
+                //InputStream is = new ByteArrayInputStream(os.toByteArray());
+
                 Platform.runLater(() -> {
                     WritableImage wr = new WritableImage(image.getWidth(), image.getHeight());
                     PixelWriter pw = wr.getPixelWriter();
