@@ -7,7 +7,7 @@ import java.time.format.DateTimeFormatter;
 
 import mochineko.java.earthquake_application.status.EarthquakeScaleType;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public class EarthquakeInfoData {
 

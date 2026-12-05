@@ -11,8 +11,8 @@ module mochineko.java.earthquake_application {
     requires org.geotools.shapefile;
     requires com.google.gson;
     requires org.checkerframework.checker.qual;
-    requires jsr305;
     requires java.net.http;
+    requires org.jetbrains.annotations;
 
     opens mochineko.java.earthquake_application to javafx.fxml;
     opens mochineko.java.earthquake_application.api to com.google.gson;

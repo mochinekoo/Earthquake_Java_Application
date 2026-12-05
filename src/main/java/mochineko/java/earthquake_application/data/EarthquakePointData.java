@@ -10,7 +10,7 @@ import java.util.TreeMap;
 
 import mochineko.java.earthquake_application.status.EarthquakeScaleType;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public class EarthquakePointData {
 

@@ -4,7 +4,7 @@ import mochineko.java.earthquake_application.status.JmaEarthquakeCorrectType;
 import mochineko.java.earthquake_application.status.JmaEarthquakeIssueType;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public class JmaInfoData {
 
