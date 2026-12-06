@@ -4,20 +4,22 @@ import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.event.EventType;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.CheckMenuItem;
-import javafx.scene.control.ContextMenu;
-import javafx.scene.control.MenuItem;
+import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.image.WritableImage;
+import javafx.scene.text.Text;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import mochineko.java.earthquake_application.api.P2PEarthquakeAPI;
 import mochineko.java.earthquake_application.manager.DrawMapBuilder;
 import mochineko.java.earthquake_application.status.EarthquakeScaleType;
 import mochineko.java.earthquake_application.status.TsunamiGrade;
 import mochineko.java.earthquake_application.window.EarthquakeHistoryWindow;
+import mochineko.java.earthquake_application.window.SettingWindow;
 import mochineko.java.earthquake_application.window.TsunamiInfoWindow;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.geotools.api.filter.Filter;
@@ -26,7 +28,7 @@ import org.geotools.api.filter.expression.PropertyName;
 import org.geotools.factory.CommonFactoryFinder;
 
 import javax.imageio.ImageIO;
-import java.awt.*;
+import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -138,6 +140,14 @@ public class Main extends Application {
 
         scene.setOnContextMenuRequested(event -> {
             contextMenu.show(scene.getWindow(), event.getScreenX(), event.getScreenY());
+        });
+
+        controller.settingMenuItem.setGraphic(new Text("⚙"));
+        controller.settingMenuItem.setOnAction(e -> {
+            SettingWindow window = new SettingWindow(stage);
+            window.initOwner(stage);
+            window.initModality(Modality.APPLICATION_MODAL);
+            window.showAndWait();
         });
     }
 

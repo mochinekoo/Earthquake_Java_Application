@@ -15,6 +15,7 @@ public class WindowController {
     public Menu helpMenu;
     public MenuItem aboutMenuItem;
     public MenuBar MenuBar;
+    public MenuItem settingMenuItem;
 
     @FXML
     private void onMenuClick(ActionEvent event) {
