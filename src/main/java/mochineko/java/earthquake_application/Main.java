@@ -16,7 +16,9 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import mochineko.java.earthquake_application.api.P2PEarthquakeAPI;
 import mochineko.java.earthquake_application.manager.DrawMapBuilder;
+import mochineko.java.earthquake_application.manager.JsonManager;
 import mochineko.java.earthquake_application.status.EarthquakeScaleType;
+import mochineko.java.earthquake_application.status.FileType;
 import mochineko.java.earthquake_application.status.TsunamiGrade;
 import mochineko.java.earthquake_application.window.EarthquakeHistoryWindow;
 import mochineko.java.earthquake_application.window.SettingWindow;
@@ -43,6 +45,10 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
+        for (var fileType : FileType.values()) {
+            JsonManager.getInstance(fileType).createJson();
+        }
+
         DrawMapBuilder.Init();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/mainWindow.fxml"));
         Parent parent = fxmlLoader.load();
@@ -143,12 +149,6 @@ public class Main extends Application {
         });
 
         controller.settingMenuItem.setGraphic(new Text("⚙"));
-        controller.settingMenuItem.setOnAction(e -> {
-            SettingWindow window = new SettingWindow(stage);
-            window.initOwner(stage);
-            window.initModality(Modality.APPLICATION_MODAL);
-            window.showAndWait();
-        });
     }
 
     public static void main(String[] args) {

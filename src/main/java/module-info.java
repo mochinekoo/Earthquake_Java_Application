@@ -17,5 +17,6 @@ module mochineko.java.earthquake_application {
     opens mochineko.java.earthquake_application to javafx.fxml;
     opens mochineko.java.earthquake_application.api to com.google.gson;
     exports mochineko.java.earthquake_application;
+    exports mochineko.java.earthquake_application.data;
     opens mochineko.java.earthquake_application.controller to javafx.fxml;
 }

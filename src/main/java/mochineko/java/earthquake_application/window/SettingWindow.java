@@ -10,7 +10,7 @@ import java.io.IOException;
 public class SettingWindow extends Stage {
 
     public SettingWindow(Stage parentStage) {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/earthquakehistory_window.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/setting_window.fxml"));
         Parent parent = null;
         try {
             parent = fxmlLoader.load();

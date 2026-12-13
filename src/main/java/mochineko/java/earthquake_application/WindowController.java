@@ -6,6 +6,8 @@ import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Modality;
+import mochineko.java.earthquake_application.window.SettingWindow;
 
 public class WindowController {
 
@@ -24,15 +26,20 @@ public class WindowController {
         Menu parent = source.getParentMenu();
         if (parent == null) return;
 
+        String menuText = source.getText();
         switch (parent.getText()) {
             case "ファイル": {
-                if (source.getText().equalsIgnoreCase("閉じる")) {
+                if (menuText.equalsIgnoreCase("設定")) {
+                    SettingWindow window = new SettingWindow(null);
+                    window.show();
+                }
+                else if (menuText.equalsIgnoreCase("閉じる")) {
                     System.exit(0);
                 }
                 break;
             }
             case "ヘルプ": {
-                if (source.getText().equalsIgnoreCase("このアプリについて")) {
+                if (menuText.equalsIgnoreCase("このアプリについて")) {
                     Alert alert = new Alert(Alert.AlertType.INFORMATION);
                     alert.setTitle("このアプリについて");
                     alert.setHeaderText("地震情報アプリ");
