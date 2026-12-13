@@ -6,6 +6,7 @@ import org.jetbrains.annotations.Nullable;
 public class ConfigJsonData implements DeserializedJson {
 
     public String font_name;
+    public float window_opacity;
 
     public ConfigJsonData() {
     }
@@ -23,5 +24,9 @@ public class ConfigJsonData implements DeserializedJson {
             }
         }
         return font;
+    }
+
+    public float getWindowOpacity() {
+        return window_opacity;
     }
 }

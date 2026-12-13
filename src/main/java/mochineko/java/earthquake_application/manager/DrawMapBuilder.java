@@ -119,7 +119,7 @@ public class DrawMapBuilder {
         envelope.expandToInclude(longitude, latitude);
         envelope.expandBy(envelope.getWidth() * 0.1, envelope.getHeight() * 0.1);
         prefMapBuilder.setDrawArea(Arrays.asList(envelope));
-        prefMapBuilder.addFill(Color.WHITE, 1.0f, null);
+        //prefMapBuilder.addFill(Color.WHITE, 1.0f, null);
         prefMapBuilder.addStroke(Color.BLACK, 0.5f, null);
 
         var prefImage = prefMapBuilder.build();

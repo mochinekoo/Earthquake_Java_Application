@@ -30,7 +30,7 @@
             <Font name="LINE Seed JP_TTF Bold" size="12.0" />
          </font>
       </Text>
-      <AnchorPane>
+      <AnchorPane fx:id="WindowPane">
          <children>
             <ImageView fx:id="windowViewImage" fitHeight="342.0" fitWidth="583.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER_LEFT" VBox.vgrow="ALWAYS" />
          </children>

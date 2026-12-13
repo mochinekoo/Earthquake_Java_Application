@@ -20,4 +20,11 @@
     <Text fx:id="FontNameText"></Text>
     <Button maxWidth="Infinity" fx:id="FontSelectButton" onAction="#onClick" text="フォントを選択"/>
 
+    <Text fx:id="MainWindowOpacityText"></Text>
+    <HBox>
+        <Text fx:id="MainWindowOpacityNowText" text="0.0"/>
+        <ScrollBar fx:id="MainWindowOpacityScrollBar" HBox.hgrow="ALWAYS" maxHeight="-Infinity" orientation="HORIZONTAL"/>
+    </HBox>
+
+
 </VBox>

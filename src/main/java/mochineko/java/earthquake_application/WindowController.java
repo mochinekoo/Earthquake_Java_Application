@@ -4,9 +4,15 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Background;
 import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Modality;
+import mochineko.java.earthquake_application.data.ConfigJsonData;
+import mochineko.java.earthquake_application.manager.JsonManager;
+import mochineko.java.earthquake_application.status.FileType;
 import mochineko.java.earthquake_application.window.SettingWindow;
 
 public class WindowController {
@@ -18,6 +24,14 @@ public class WindowController {
     public MenuItem aboutMenuItem;
     public MenuBar MenuBar;
     public MenuItem settingMenuItem;
+    public AnchorPane WindowPane;
+
+    @FXML
+    public void initialize() {
+        var jsonManager = JsonManager.getInstance(FileType.CONFIG);
+        ConfigJsonData jsonData = (ConfigJsonData) jsonManager.getDeserializedJson();
+        WindowPane.setBackground(Background.fill(Color.rgb(255, 255, 255, jsonData.getWindowOpacity())));
+    }
 
     @FXML
     private void onMenuClick(ActionEvent event) {

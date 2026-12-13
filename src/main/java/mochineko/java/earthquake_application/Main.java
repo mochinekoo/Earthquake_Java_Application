@@ -11,10 +11,13 @@ import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.image.WritableImage;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import mochineko.java.earthquake_application.api.P2PEarthquakeAPI;
+import mochineko.java.earthquake_application.data.ConfigJsonData;
 import mochineko.java.earthquake_application.manager.DrawMapBuilder;
 import mochineko.java.earthquake_application.manager.JsonManager;
 import mochineko.java.earthquake_application.status.EarthquakeScaleType;
@@ -30,7 +33,6 @@ import org.geotools.api.filter.expression.PropertyName;
 import org.geotools.factory.CommonFactoryFinder;
 
 import javax.imageio.ImageIO;
-import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -45,14 +47,20 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
+
         for (var fileType : FileType.values()) {
             JsonManager.getInstance(fileType).createJson();
         }
+        var jsonManager = JsonManager.getInstance(FileType.CONFIG);
+        ConfigJsonData jsonData = (ConfigJsonData) jsonManager.getDeserializedJson();
 
         DrawMapBuilder.Init();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/mainWindow.fxml"));
         Parent parent = fxmlLoader.load();
         Scene scene = new Scene(parent, 320, 240);
+        scene.setFill(Color.rgb(255, 255, 255, jsonData.getWindowOpacity()));
+        parent.setStyle("-fx-background-color: transparent;");
+        stage.initStyle(StageStyle.TRANSPARENT);
         stage.setTitle("メインウィンドウ");
         stage.setScene(scene);
         stage.show();
@@ -70,7 +78,7 @@ public class Main extends Application {
             try {
                 var earthquake1 = api.getEarthquake();
                 var hy = earthquake1.getHypocenter();
-                Map<Color, List<Filter>> drawColorMap = new HashMap<>();
+                Map<java.awt.Color, List<Filter>> drawColorMap = new HashMap<>();
                 for (var entry : api.getScaleMap().entrySet()) {
                     EarthquakeScaleType scaleType = entry.getKey();
 
