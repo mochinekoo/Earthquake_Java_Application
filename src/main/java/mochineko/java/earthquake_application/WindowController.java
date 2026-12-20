@@ -77,6 +77,10 @@ public class WindowController implements EarthquakeAppEventListener {
         cityBuilder.setEnvelope(env);
         prefStrokeBuilder.setEnvelope(env);
 
+        var jsonManager = JsonManager.getInstance(FileType.CONFIG);
+        ConfigJsonData configJson = (ConfigJsonData) jsonManager.getDeserializedJson();
+        gc.setFill(configJson.getOceanColor());
+        gc.fillRect(0, 0, mapCanvas.getWidth(), mapCanvas.getHeight());
         prefFillBuilder.draw(gc);
         cityBuilder.draw(gc);
         prefStrokeBuilder.draw(gc);
@@ -219,8 +223,10 @@ public class WindowController implements EarthquakeAppEventListener {
                         127.0, 146.0, 30.0, 46.0, DefaultGeographicCRS.WGS84);
                 if (quakeEnvelope == null) quakeEnvelope = national;
 
+                var jsonManager = JsonManager.getInstance(FileType.CONFIG);
+                ConfigJsonData configJsonData = (ConfigJsonData) jsonManager.getDeserializedJson();
                 var fill = new CanvasMapBuilder(DrawMapBuilder.PREF_SOURCE)
-                        .addFill(Color.WHITE, 1.0, null);
+                        .addFill(configJsonData.getPrefColor(), 1.0, null);
                 var city = new CanvasMapBuilder(DrawMapBuilder.CITY_SOURCE);
                 for (var e : drawColorMap.entrySet()) {
                     java.awt.Color c = e.getKey();

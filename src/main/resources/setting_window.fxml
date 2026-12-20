@@ -26,5 +26,7 @@
         <ScrollBar fx:id="MainWindowOpacityScrollBar" HBox.hgrow="ALWAYS" maxHeight="-Infinity" orientation="HORIZONTAL"/>
     </HBox>
 
+    <Button maxWidth="Infinity" fx:id="PrefColorSelectButton" onAction="#onClick" text="都道府県の色を選択"></Button>
 
+    <Button maxWidth="Infinity" fx:id="OceanColorSelectButton" onAction="#onClick" text="海の色を選択"></Button>
 </VBox>
