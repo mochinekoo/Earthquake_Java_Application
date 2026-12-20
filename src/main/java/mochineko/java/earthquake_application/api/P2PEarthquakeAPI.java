@@ -40,11 +40,13 @@ public class P2PEarthquakeAPI {
     private String time;
     private int code;
 
-    @Nullable
     public static List<P2PEarthquakeAPI> GetAPI() {
-        List<P2PEarthquakeAPI> list = new ArrayList<>();
-        JsonArray raw = getRawJson();
+        return GetConvert(getRawJson());
+    }
 
+    @Nullable
+    public static List<P2PEarthquakeAPI> GetConvert(JsonArray raw) {
+        List<P2PEarthquakeAPI> list = new ArrayList<>();
         for (var api : raw) {
             P2PEarthquakeAPI p2p = new P2PEarthquakeAPI();
             JsonObject object = api.getAsJsonObject();
@@ -52,54 +54,61 @@ public class P2PEarthquakeAPI {
             p2p.time = object.get("time").getAsString();
 
             //　情報元
-            JsonObject issue = object.getAsJsonObject("issue");
-            p2p.issue = new JmaInfoData(
-                    issue.get("source").getAsString(),
-                    issue.get("time").getAsString(),
-                    issue.get("type").getAsString(),
-                    issue.get("correct").getAsString()
-            );
+            if (object.has("issue")) {
+                JsonObject issue = object.getAsJsonObject("issue");
+                p2p.issue = new JmaInfoData(
+                        issue.get("source").getAsString(),
+                        issue.get("time").getAsString(),
+                        issue.get("type").getAsString(),
+                        issue.get("correct").getAsString()
+                );
+            }
 
             // 地震情報
-            JsonObject earthquake = object.getAsJsonObject("earthquake");
-            JsonObject hypocenter = earthquake.getAsJsonObject("hypocenter");
-            p2p.earthquake = new EarthquakeInfoData(
-                    earthquake.get("domesticTsunami").getAsString(),
-                    earthquake.get("foreignTsunami").getAsString(),
-                    new EarthquakeHypocenterData(
-                            hypocenter.get("depth").getAsInt(),
-                            hypocenter.get("latitude").getAsFloat(),
-                            hypocenter.get("longitude").getAsFloat(),
-                            hypocenter.get("magnitude").getAsFloat(),
-                            hypocenter.get("name").getAsString(),
-                            hypocenter.has("reduceName") ? hypocenter.get("reduceName").getAsString() : null
-                    ),
-                    earthquake.get("maxScale").getAsInt(),
-                    earthquake.get("time").getAsString(),
-                    earthquake.has("condition") ? earthquake.get("condition").getAsString() : null
-            );
+            if (object.has("earthquake")) {
+                JsonObject earthquake = object.getAsJsonObject("earthquake");
+                JsonObject hypocenter = earthquake.getAsJsonObject("hypocenter");
+                p2p.earthquake = new EarthquakeInfoData(
+                        earthquake.get("domesticTsunami").getAsString(),
+                        earthquake.get("foreignTsunami").getAsString(),
+                        new EarthquakeHypocenterData(
+                                hypocenter.get("depth").getAsInt(),
+                                hypocenter.get("latitude").getAsFloat(),
+                                hypocenter.get("longitude").getAsFloat(),
+                                hypocenter.get("magnitude").getAsFloat(),
+                                hypocenter.get("name").getAsString(),
+                                hypocenter.has("reduceName") ? hypocenter.get("reduceName").getAsString() : null
+                        ),
+                        earthquake.get("maxScale").getAsInt(),
+                        earthquake.get("time").getAsString(),
+                        earthquake.has("condition") ? earthquake.get("condition").getAsString() : null
+                );
+            }
 
             // 観測点
-            JsonArray pointList = object.getAsJsonArray("points");
-            for (var point : pointList) {
-                var pointObj = point.getAsJsonObject();
-                p2p.points.add(new EarthquakePointData(
-                        pointObj.get("addr").getAsString(),
-                        pointObj.get("pref").getAsString(),
-                        pointObj.get("scale").getAsInt()
-                ));
+            if (object.has("points")) {
+                JsonArray pointList = object.getAsJsonArray("points");
+                for (var point : pointList) {
+                    var pointObj = point.getAsJsonObject();
+                    p2p.points.add(new EarthquakePointData(
+                            pointObj.get("addr").getAsString(),
+                            pointObj.get("pref").getAsString(),
+                            pointObj.get("scale").getAsInt()
+                    ));
+                }
             }
+
 
             // エリア
             JsonArray areaList = object.has("areas") ? object.getAsJsonArray("areas") : new JsonArray();
             for (var area : areaList) {
                 var areaObj = area.getAsJsonObject();
                 p2p.area.add(new EarthquakeAreaData(
-                        areaObj.get("arrivalTime").getAsString(),
-                        areaObj.get("name").getAsString(),
-                        areaObj.get("pref").getAsString(),
-                        areaObj.get("scaleFrom").getAsInt(),
-                        areaObj.get("scaleTo").getAsInt()
+                        areaObj.has("arrivalTime") ? areaObj.get("arrivalTime").getAsString() : null,
+                        areaObj.has("name") ? areaObj.get("name").getAsString() : null,
+                        areaObj.has("pref") ? areaObj.get("pref").getAsString() : null,
+                        areaObj.has("scaleFrom") ? areaObj.get("scaleFrom").getAsInt() : -1,
+                        areaObj.has("scaleTo") ? areaObj.get("scaleTo").getAsInt() : -1
                 ));
             }
 

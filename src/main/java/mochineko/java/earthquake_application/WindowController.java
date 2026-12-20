@@ -1,5 +1,9 @@
 package mochineko.java.earthquake_application;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -12,9 +16,11 @@ import javafx.scene.paint.Color;
 import mochineko.java.earthquake_application.api.P2PEarthquakeAPI;
 import mochineko.java.earthquake_application.data.ConfigJsonData;
 import mochineko.java.earthquake_application.manager.*;
+import mochineko.java.earthquake_application.status.EarthquakeEventType;
 import mochineko.java.earthquake_application.status.EarthquakeScaleType;
 import mochineko.java.earthquake_application.status.FileType;
 import mochineko.java.earthquake_application.window.SettingWindow;
+import org.checkerframework.checker.nullness.qual.NonNull;
 import org.geotools.api.filter.Filter;
 import org.geotools.api.filter.FilterFactory;
 import org.geotools.api.filter.expression.PropertyName;
@@ -22,12 +28,17 @@ import org.geotools.factory.CommonFactoryFinder;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.referencing.crs.DefaultGeographicCRS;
 
+import javax.imageio.ImageIO;
 import java.io.File;
+import java.io.IOException;
+import java.net.http.WebSocket;
 import java.util.*;
+import java.util.concurrent.CompletionStage;
 
-public class WindowController {
+public class WindowController implements EarthquakeAppEventListener {
 
     private static final FilterFactory filter_factory = CommonFactoryFinder.getFilterFactory();
+    public static final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
     public Menu fileMenu;
     public MenuItem closeMenuItem;
@@ -47,7 +58,9 @@ public class WindowController {
         var jsonManager = JsonManager.getInstance(FileType.CONFIG);
         ConfigJsonData jsonData = (ConfigJsonData) jsonManager.getDeserializedJson();
         WindowPane.setBackground(Background.fill(Color.rgb(255, 255, 255, jsonData.getWindowOpacity())));
-        initDrawMap();
+        initDrawMap(P2PEarthquakeAPI.GetAPI().get(0));
+        initWebSock();
+        EventManager.addListener(this);
     }
 
     private void redraw() {
@@ -103,13 +116,61 @@ public class WindowController {
                 mapCanvas.getHeight() / viewport.get().getHeight());
     }
 
-    public void initDrawMap() {
+    public void initWebSock() {
+        P2PEarthquakeAPI.startWebSockAPI(new WebSocket.Listener() {
+            final int duration = 5;
+            @Override
+            public void onOpen(WebSocket webSocket) {
+                webSocket.request(duration);
+                Main.APP_LOGGER.info("[Earthquake] 地震速報APIの接続に成功しました");
+            }
+            @Override
+            public CompletionStage<?> onClose(WebSocket webSocket, int statusCode, String reason) {
+                Main.APP_LOGGER.warning("[Earthquake] 接続に閉じられました：" + statusCode + "(" + reason + ")");
+                Main.APP_LOGGER.info("[Earthquake] 再接続しています");
+                initWebSock();
+                return null;
+            }
+            @Override
+            public void onError(WebSocket webSocket, Throwable error) {
+                Main.APP_LOGGER.warning("[Earthquake] APIの接続に問題が発生しました：" + error);
+                Main.APP_LOGGER.info("[Earthquake] 再接続しています");
+                initWebSock();
+            }
+            @Override
+            public CompletionStage<?> onText(WebSocket webSocket, CharSequence data, boolean last) {
+                webSocket.request(duration);
+                var rawJson = gson.fromJson(data.toString(), JsonObject.class);
+                var array = new JsonArray();
+                array.add(rawJson);
+                var api = P2PEarthquakeAPI.GetConvert(array).get(0);
+
+                Main.APP_LOGGER.info("[Earthquake] 地震速報APIからの受信データ: " + data.toString());
+
+                new Thread(() -> {
+                    long t = System.nanoTime();
+                    PropertyName nameProperty = filter_factory.property("regionname".trim());
+                    //initDrawMap(api);
+                    EventManager.callEvent(EarthquakeEventType.WEBSOCK_UPDATE, api);
+                }).start();
+
+                return null;
+            }
+        });
+    }
+
+    @EarthquakeAppEvent
+    public void initDrawMap(@NonNull P2PEarthquakeAPI api) {
+        if (api.getCode() == 555 || api.getCode() == 561 || api.getCode() == 9611) {
+            Main.APP_LOGGER.warning("[Earthquake_Main] 受信対象外：" + api.getCode());
+            return;
+        }
+
         new Thread(() -> {
             try {
                 DrawMapBuilder.Init();
                 PropertyName nameProperty = filter_factory.property("regionname".trim());
                 Set<String> prefSet = new LinkedHashSet<>();
-                P2PEarthquakeAPI api = P2PEarthquakeAPI.GetAPI().get(0);
 
                 var earthquake1 = api.getEarthquake();
                 var hy = earthquake1.getHypocenter();

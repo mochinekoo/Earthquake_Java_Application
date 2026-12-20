@@ -19,6 +19,7 @@ import javafx.stage.StageStyle;
 import mochineko.java.earthquake_application.api.P2PEarthquakeAPI;
 import mochineko.java.earthquake_application.data.ConfigJsonData;
 import mochineko.java.earthquake_application.manager.DrawMapBuilder;
+import mochineko.java.earthquake_application.manager.EventManager;
 import mochineko.java.earthquake_application.manager.JsonManager;
 import mochineko.java.earthquake_application.status.EarthquakeScaleType;
 import mochineko.java.earthquake_application.status.FileType;
@@ -50,6 +51,7 @@ public class Main extends Application {
         initResource();
         initWindow(stage);
         initEvent(stage);
+        EventManager.initEvent();
     }
 
     public void initResource() {
