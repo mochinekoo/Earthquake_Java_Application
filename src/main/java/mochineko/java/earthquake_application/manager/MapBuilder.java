@@ -1,5 +1,6 @@
 package mochineko.java.earthquake_application.manager;
 
+import mochineko.java.earthquake_application.Main;
 import org.geotools.api.data.FileDataStoreFinder;
 import org.geotools.api.data.SimpleFeatureSource;
 import org.geotools.api.filter.Filter;
@@ -161,7 +162,7 @@ public class MapBuilder {
 
     public MapBuilder setEnvelope(ReferencedEnvelope envelope) {
         this.envelope = envelope;
-        System.out.println(featureSource.getName() + ":" + envelope);
+        Main.APP_LOGGER.info("範囲: " + featureSource.getName() + ":" + envelope);
         return this;
     }
 
@@ -236,7 +237,7 @@ public class MapBuilder {
     public static ReferencedEnvelope getAreaEnvelope(SimpleFeatureSource source, Filter filter) throws IOException {
         if (filter != null) {
             SimpleFeatureCollection features = source.getFeatures(filter);
-            System.out.println(features.getBounds());
+            Main.APP_LOGGER.info("範囲:" + features.getBounds().toString());
             return features.getBounds();
         }
         return source.getBounds();

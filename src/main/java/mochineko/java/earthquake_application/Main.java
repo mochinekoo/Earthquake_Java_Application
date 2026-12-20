@@ -67,14 +67,14 @@ public class Main extends Application {
         Parent parent = fxmlLoader.load();
         Scene scene = new Scene(parent, 320, 240);
         scene.setFill(Color.rgb(255, 255, 255, jsonData.getWindowOpacity()));
-        parent.setStyle("-fx-background-color: transparent;");
-        stage.initStyle(StageStyle.TRANSPARENT);
+        //parent.setStyle("-fx-background-color: transparent;");
+        //stage.initStyle(StageStyle.TRANSPARENT);
         stage.setTitle("メインウィンドウ");
         stage.setScene(scene);
         stage.show();
         this.controller = fxmlLoader.getController();
-        controller.windowViewImage.fitWidthProperty().bind(scene.widthProperty());
-        controller.windowViewImage.fitHeightProperty().bind(scene.heightProperty());
+        // controller.windowViewImage.fitWidthProperty().bind(scene.widthProperty());
+        // controller.windowViewImage.fitHeightProperty().bind(scene.heightProperty());
         new TsunamiInfoWindow(stage);
         new EarthquakeHistoryWindow(stage);
 

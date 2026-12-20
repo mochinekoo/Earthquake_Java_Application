@@ -13,6 +13,7 @@ module mochineko.java.earthquake_application {
     requires org.checkerframework.checker.qual;
     requires java.net.http;
     requires org.jetbrains.annotations;
+    requires org.locationtech.jts;
 
     opens mochineko.java.earthquake_application to javafx.fxml;
     opens mochineko.java.earthquake_application.api to com.google.gson;

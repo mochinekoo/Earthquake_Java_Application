@@ -1,5 +1,7 @@
 package mochineko.java.earthquake_application.manager;
 
+import javafx.application.Platform;
+import javafx.scene.canvas.GraphicsContext;
 import mochineko.java.earthquake_application.Main;
 import org.geotools.api.data.SimpleFeatureSource;
 import org.geotools.api.filter.Filter;
@@ -31,10 +33,10 @@ public class DrawMapBuilder {
     public static final File TSUNAMI_MAP_FILE = new File(".\\src\\main\\resources\\GIS\\AreaTsunami_GIS\\津波予報区.shp");
     public static final File CITY_MAP_FILE = new File(".\\src\\main\\resources\\GIS\\AreaInformationCity_quake_GIS\\市町村等.shp");
 
-    private static SimpleFeatureSource EEW_SOURCE;
-    private static SimpleFeatureSource EEW_PREF_SOURCE;
-    private static SimpleFeatureSource PREF_SOURCE;
-    private static SimpleFeatureSource CITY_SOURCE;
+    public static SimpleFeatureSource EEW_SOURCE;
+    public static SimpleFeatureSource EEW_PREF_SOURCE;
+    public static SimpleFeatureSource PREF_SOURCE;
+    public static SimpleFeatureSource CITY_SOURCE;
 
     public static void Init() {
         try {
@@ -132,6 +134,49 @@ public class DrawMapBuilder {
         MapBuilder.addCredit(prefImage, "※気象庁「地震情報_細分区域」「府県予報区」を加工して利用しています。");
 
         return prefImage;
+    }
+
+    public static void drawCanvasCityMap(GraphicsContext gc,
+                                         List<Filter> drawAreaList,
+                                         Map<java.awt.Color, List<Filter>> drawColorMap,
+                                         double latitude, double longitude) throws IOException {
+        double w = gc.getCanvas().getWidth();
+        double h = gc.getCanvas().getHeight();
+
+        var cityBuilder = new CanvasMapBuilder(CITY_SOURCE);
+        var prefBuilder = new CanvasMapBuilder(PREF_SOURCE);
+        var prefFillBuilder = new CanvasMapBuilder(PREF_SOURCE);
+
+        Filter filter = FILTER_FACTORY.or(drawAreaList);
+        ReferencedEnvelope envelope = MapBuilder.getAreaEnvelope(prefBuilder.getMapFeatureSource(), filter);
+        envelope.expandToInclude(longitude, latitude);
+        envelope.expandBy(envelope.getWidth() * 0.1, envelope.getHeight() * 0.1);
+
+        prefFillBuilder.setDrawArea(List.of(envelope))
+                .addFill(javafx.scene.paint.Color.BLACK, 1.0, null);
+
+        prefBuilder.setDrawArea(List.of(envelope))
+                .addStroke(javafx.scene.paint.Color.BLACK, 0.5, null);
+
+        cityBuilder.setDrawArea(List.of(envelope));
+        for (var e : drawColorMap.entrySet()) {
+            java.awt.Color c = e.getKey();
+            var fx = javafx.scene.paint.Color.rgb(c.getRed(), c.getGreen(), c.getBlue());
+            cityBuilder.addFill(fx, 1.0, FILTER_FACTORY.or(e.getValue()));
+        }
+        cityBuilder.addImage(new javafx.scene.image.Image(new File("point.png").toURI().toString()), latitude, longitude);
+
+        Platform.runLater(() -> {
+            try {
+                gc.clearRect(0, 0, w, h);
+                prefBuilder.draw(gc);
+                cityBuilder.draw(gc);
+                prefBuilder.draw(gc);
+                CanvasMapBuilder.addCredit(gc, "※気象庁「地震情報_細分区域」「府県予報区」を加工して利用しています。");
+            } catch (Throwable t) {
+                t.printStackTrace();
+            }
+        });
     }
 
 }

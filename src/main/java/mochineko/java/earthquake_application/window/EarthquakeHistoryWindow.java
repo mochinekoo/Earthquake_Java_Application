@@ -56,12 +56,9 @@ public class EarthquakeHistoryWindow extends Stage  {
             public void run() {
                 var apiList = P2PEarthquakeAPI.GetAPI();
                 Platform.runLater(() -> {
-                    Main.APP_LOGGER.info("a");
                     for (var api : apiList) {
-
                         VBox vBox = createEarthquakeVBox(api.getEarthquake());
                         controller.EarthquakeHistoryBox.getChildren().add(vBox);
-                        Main.APP_LOGGER.info(String.valueOf(controller.EarthquakeHistoryBox.getChildren().size()));
                     }
                 });
             }
