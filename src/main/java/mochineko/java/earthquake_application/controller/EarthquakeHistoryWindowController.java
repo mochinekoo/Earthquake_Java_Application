@@ -1,5 +1,6 @@
 package mochineko.java.earthquake_application.controller;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
 import mochineko.java.earthquake_application.Main;
@@ -24,7 +25,9 @@ public class EarthquakeHistoryWindowController implements EarthquakeAppEventList
             return;
         }
 
-        var child = EarthquakeHistoryBox.getChildren();
-        child.add(0, EarthquakeHistoryWindow.createEarthquakeVBox(api.getEarthquake()));
+        Platform.runLater(() -> {
+            var child = EarthquakeHistoryBox.getChildren();
+            child.add(0, EarthquakeHistoryWindow.createEarthquakeVBox(api.getEarthquake()));
+        });
     }
 }
