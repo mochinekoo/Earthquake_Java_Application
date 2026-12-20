@@ -12,6 +12,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Background;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import mochineko.java.earthquake_application.api.P2PEarthquakeAPI;
 import mochineko.java.earthquake_application.data.ConfigJsonData;
@@ -47,7 +48,7 @@ public class WindowController implements EarthquakeAppEventListener {
     public MenuItem aboutMenuItem;
     public MenuBar MenuBar;
     public MenuItem settingMenuItem;
-    public AnchorPane WindowPane;
+    public VBox WindowPane;
     public Canvas mapCanvas;
     private CanvasMapViewport viewport;
     private CanvasMapBuilder prefFillBuilder, cityBuilder, prefStrokeBuilder;
@@ -61,9 +62,12 @@ public class WindowController implements EarthquakeAppEventListener {
         initDrawMap(P2PEarthquakeAPI.GetAPI().get(0));
         initWebSock();
         EventManager.addListener(this);
+
+        mapCanvas.widthProperty().bind(WindowPane.widthProperty());
+        mapCanvas.heightProperty().bind(WindowPane.heightProperty());
     }
 
-    private void redraw() {
+    public void redraw() {
         GraphicsContext gc = mapCanvas.getGraphicsContext2D();
         double w = mapCanvas.getWidth(), h = mapCanvas.getHeight();
         gc.clearRect(0, 0, w, h);

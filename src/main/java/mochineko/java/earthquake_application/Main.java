@@ -2,6 +2,8 @@ package mochineko.java.earthquake_application;
 
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.event.EventType;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -79,6 +81,19 @@ public class Main extends Application {
         // controller.windowViewImage.fitHeightProperty().bind(scene.heightProperty());
         new TsunamiInfoWindow(stage);
         new EarthquakeHistoryWindow(stage);
+
+        stage.widthProperty().addListener((observable, oldValue, newValue) -> {
+            float diff = Math.abs(oldValue.floatValue() - newValue.floatValue());
+            if (diff < 1.0) return;
+            APP_LOGGER.info("幅が変更されたため、再描画しています...");
+            this.controller.redraw();
+        });
+        stage.heightProperty().addListener((observable, oldValue, newValue) -> {
+            float diff = Math.abs(oldValue.floatValue() - newValue.floatValue());
+            if (diff < 1.0) return;
+            APP_LOGGER.info("高さが変更されたため、再描画しています...");
+            this.controller.redraw();
+        });
 
         ContextMenu contextMenu = new ContextMenu();
         CheckMenuItem menuHideCheck = new CheckMenuItem("メニューを非表示");

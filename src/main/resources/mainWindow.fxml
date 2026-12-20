@@ -12,31 +12,27 @@
 
 <?import javafx.scene.control.SeparatorMenuItem?>
 <?import javafx.scene.canvas.Canvas?>
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mochineko.java.earthquake_application.WindowController">
-   <children>
-      <MenuBar fx:id="MenuBar">
-        <menus>
-            <Menu fx:id="fileMenu" mnemonicParsing="false" text="ファイル">
-                <MenuItem fx:id="settingMenuItem" mnemonicParsing="false" onAction="#onMenuClick" text="設定" />
-                <SeparatorMenuItem/>
-                <MenuItem fx:id="closeMenuItem" mnemonicParsing="false" onAction="#onMenuClick" text="閉じる" />
-            </Menu>
-            <Menu fx:id="helpMenu" mnemonicParsing="false" text="ヘルプ">
-                <MenuItem fx:id="aboutMenuItem" mnemonicParsing="false" onAction="#onMenuClick" text="このアプリについて" />
-            </Menu>
-        </menus>
-      </MenuBar>
-        <Text stroke="BLACK" strokeType="OUTSIDE" strokeWidth="0.0" text="津波情報" wrappingWidth="232.0">
-         <font>
-            <Font name="LINE Seed JP_TTF Bold" size="12.0" />
-         </font>
-      </Text>
-      <AnchorPane fx:id="WindowPane">
-         <children>
-             <Canvas fx:id="mapCanvas" width="1280" height="720" pickOnBounds="true" StackPane.alignment="CENTER_LEFT" VBox.vgrow="ALWAYS" />
-            <!-- <ImageView fx:id="windowViewImage" fitHeight="342.0" fitWidth="583.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER_LEFT" VBox.vgrow="ALWAYS" /> -->
-         </children>
-      </AnchorPane>
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0"
+      prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="mochineko.java.earthquake_application.WindowController">
+    <MenuBar fx:id="MenuBar">
+        <Menu fx:id="fileMenu" mnemonicParsing="false" text="ファイル">
+            <MenuItem fx:id="settingMenuItem" mnemonicParsing="false" onAction="#onMenuClick" text="設定"/>
+            <SeparatorMenuItem/>
+            <MenuItem fx:id="closeMenuItem" mnemonicParsing="false" onAction="#onMenuClick" text="閉じる"/>
+        </Menu>
+        <Menu fx:id="helpMenu" mnemonicParsing="false" text="ヘルプ">
+            <MenuItem fx:id="aboutMenuItem" mnemonicParsing="false" onAction="#onMenuClick" text="このアプリについて"/>
+        </Menu>
+    </MenuBar>
+    <Text stroke="BLACK" strokeType="OUTSIDE" strokeWidth="0.0" text="津波情報" wrappingWidth="232.0">
+        <font>
+        <Font name="LINE Seed JP_TTF Bold" size="12.0"/>
+        </font>
+    </Text>
+    <VBox fx:id="WindowPane" minWidth="0.0" maxWidth="Infinity" minHeight="0.0" maxHeight="Infinity" VBox.vgrow="ALWAYS">
+        <Canvas fx:id="mapCanvas" width="1280" height="720" pickOnBounds="true" StackPane.alignment="CENTER_LEFT" VBox.vgrow="ALWAYS"/>
+        <!-- <ImageView fx:id="windowViewImage" fitHeight="342.0" fitWidth="583.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER_LEFT" VBox.vgrow="ALWAYS" /> -->
+    </VBox>
 
-   </children>
 </VBox>
