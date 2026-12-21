@@ -78,7 +78,7 @@ public class EarthquakeHistoryWindow extends Stage  {
         // var lon = hypocenterData.getLongitude();
         var magnitude = hypocenterData.getMagnitude();
         var depth = hypocenterData.getDepth();
-        var color = maxScale.getPaintColor();
+        var color = maxScale.getColor();
 
         VBox vBox = new VBox();
         VBox.setMargin(vBox, new Insets(0.0f, 0.0f, 10.0f, 0.0f));

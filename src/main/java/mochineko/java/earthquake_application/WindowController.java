@@ -183,7 +183,7 @@ public class WindowController implements EarthquakeAppEventListener {
                 var earthquake1 = api.getEarthquake();
                 var hy = earthquake1.getHypocenter();
 
-                Map<java.awt.Color, List<Filter>> drawColorMap = new HashMap<>();
+                Map<Color, List<Filter>> drawColorMap = new HashMap<>();
                 for (var entry : api.getScaleMap().entrySet()) {
                     EarthquakeScaleType scaleType = entry.getKey();
                     drawColorMap.computeIfAbsent(scaleType.getColor(), k -> new ArrayList<>());
@@ -229,9 +229,8 @@ public class WindowController implements EarthquakeAppEventListener {
                         .addFill(configJsonData.getPrefColor(), 1.0, null);
                 var city = new CanvasMapBuilder(DrawMapBuilder.CITY_SOURCE);
                 for (var e : drawColorMap.entrySet()) {
-                    java.awt.Color c = e.getKey();
-                    city.addFill(Color.rgb(c.getRed(), c.getGreen(), c.getBlue()), 1.0,
-                            filter_factory.or(e.getValue()));
+                    var color = e.getKey();
+                    city.addFill(color, 1.0, filter_factory.or(e.getValue()));
                 }
                 city.addImage(new javafx.scene.image.Image(
                         new File("point.png").toURI().toString()), hy.getLatitude(), hy.getLongitude());

@@ -1,6 +1,6 @@
 package mochineko.java.earthquake_application.status;
 
-import java.awt.*;
+import javafx.scene.paint.Color;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -8,14 +8,14 @@ public enum EarthquakeScaleType {
 
     ZERO("震度0", Color.WHITE),
     ONE("震度1", Color.GRAY),
-    TWO("震度2", new Color(30, 110, 230)),
-    THREE("震度3", new Color(139, 233, 24)),
-    FOUR("震度4", new Color(247, 247, 98)),
-    FIVE_LOW("震度5弱", new Color(252, 150, 47)),
-    FIVE_HIGH("震度5強", new Color(211, 105, 0)),
-    SIX_LOW("震度6弱", new Color(253, 67, 67)),
-    SIX_HIGH("震度6強", new Color(232, 0, 0)),
-    SEVEN("震度7", new Color(137, 0, 45)),
+    TWO("震度2", Color.rgb(30, 110, 230)),
+    THREE("震度3", Color.rgb(139, 233, 24)),
+    FOUR("震度4", Color.rgb(247, 247, 98)),
+    FIVE_LOW("震度5弱", Color.rgb(252, 150, 47)),
+    FIVE_HIGH("震度5強", Color.rgb(211, 105, 0)),
+    SIX_LOW("震度6弱", Color.rgb(253, 67, 67)),
+    SIX_HIGH("震度6強", Color.rgb(232, 0, 0)),
+    SEVEN("震度7", Color.rgb(137, 0, 45)),
     NODATA("震度5弱以上と推定", Color.WHITE),
     UNKNOWN("不明", Color.WHITE);
 
@@ -57,10 +57,6 @@ public enum EarthquakeScaleType {
 
     public Color getColor() {
         return color;
-    }
-
-    public javafx.scene.paint.Color getPaintColor() {
-        return javafx.scene.paint.Color.color((double) color.getRed() / 255, (double) color.getGreen() / 255, (double) color.getBlue() / 255, (double) color.getAlpha() / 255);
     }
 
 }
