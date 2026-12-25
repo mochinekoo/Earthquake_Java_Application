@@ -12,6 +12,9 @@
 
 <?import javafx.scene.control.SeparatorMenuItem?>
 <?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.geometry.Insets?>
+<?import java.lang.Double?>
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0"
       prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="mochineko.java.earthquake_application.WindowController">
@@ -30,9 +33,40 @@
         <Font name="LINE Seed JP_TTF Bold" size="12.0"/>
         </font>
     </Text>
-    <VBox fx:id="WindowPane" minWidth="0.0" maxWidth="Infinity" minHeight="0.0" maxHeight="Infinity" VBox.vgrow="ALWAYS">
+    <StackPane fx:id="WindowPane" minWidth="0.0" maxWidth="Infinity" minHeight="0.0" maxHeight="Infinity" VBox.vgrow="ALWAYS">
         <Canvas fx:id="mapCanvas" width="1280" height="720" pickOnBounds="true" StackPane.alignment="CENTER_LEFT" VBox.vgrow="ALWAYS"/>
         <!-- <ImageView fx:id="windowViewImage" fitHeight="342.0" fitWidth="583.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER_LEFT" VBox.vgrow="ALWAYS" /> -->
-    </VBox>
+        <VBox maxWidth="100" StackPane.alignment="TOP_RIGHT" style="-fx-background-radius: 12px; -fx-background-color: #2f3133; -fx-padding: 10;">
+            <StackPane.margin>
+                <Insets top="10" right="10" bottom="10" left="10" />
+            </StackPane.margin>
+            <maxWidth>
+                <Double fx:constant="NEGATIVE_INFINITY"/>
+            </maxWidth>
+
+            <maxHeight>
+                <Double fx:constant="NEGATIVE_INFINITY"/>
+            </maxHeight>
+
+            <HBox>
+                <Text text="発生時刻" fill="whitesmoke" style="-fx-font-weight: lighter;"/><Text fx:id="EarthquakeInfoTime" fill="whitesmoke"/>
+            </HBox>
+            <HBox>
+                <Text text="震源" fill="whitesmoke" style="-fx-font-weight: lighter;"/><Text fx:id="EarthquakeInfoName" fill="whitesmoke"/>
+            </HBox>
+            <HBox>
+                <Text text="深さ" fill="whitesmoke" style="-fx-font-weight: lighter;"/><Text fx:id="EarthquakeInfoDepth" fill="whitesmoke"/>
+            </HBox>
+            <HBox>
+                <Text text="マグニチュード" fill="whitesmoke" style="-fx-font-weight: lighter;"/><Text fx:id="EarthquakeInfoMagnitude" fill="whitesmoke"/>
+            </HBox>
+        </VBox>
+
+        <VBox fx:id="EarthquakeInfo" maxWidth="Infinity" maxHeight="100" StackPane.alignment="BOTTOM_CENTER" style="-fx-background-radius: 12px; -fx-background-color: #2f3133; -fx-padding: 10;">
+            <StackPane.margin>
+                <Insets top="10" right="10" bottom="10" left="10" />
+            </StackPane.margin>
+        </VBox>
+    </StackPane>
 
 </VBox>

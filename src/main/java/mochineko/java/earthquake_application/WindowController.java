@@ -7,15 +7,19 @@ import com.google.gson.JsonObject;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Background;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Text;
 import mochineko.java.earthquake_application.api.P2PEarthquakeAPI;
 import mochineko.java.earthquake_application.data.ConfigJsonData;
+import mochineko.java.earthquake_application.data.EarthquakePointData;
 import mochineko.java.earthquake_application.manager.*;
 import mochineko.java.earthquake_application.status.EarthquakeEventType;
 import mochineko.java.earthquake_application.status.EarthquakeScaleType;
@@ -35,6 +39,7 @@ import java.io.IOException;
 import java.net.http.WebSocket;
 import java.util.*;
 import java.util.concurrent.CompletionStage;
+import java.util.stream.Collectors;
 
 public class WindowController implements EarthquakeAppEventListener {
 
@@ -48,8 +53,13 @@ public class WindowController implements EarthquakeAppEventListener {
     public MenuItem aboutMenuItem;
     public MenuBar MenuBar;
     public MenuItem settingMenuItem;
-    public VBox WindowPane;
+    public StackPane WindowPane;
     public Canvas mapCanvas;
+    public VBox EarthquakeInfo;
+    public Text EarthquakeInfoTime;
+    public Text EarthquakeInfoName;
+    public Text EarthquakeInfoDepth;
+    public Text EarthquakeInfoMagnitude;
     private CanvasMapViewport viewport;
     private CanvasMapBuilder prefFillBuilder, cityBuilder, prefStrokeBuilder;
     private double dragX, dragY;
@@ -177,11 +187,33 @@ public class WindowController implements EarthquakeAppEventListener {
         new Thread(() -> {
             try {
                 DrawMapBuilder.Init();
-                PropertyName nameProperty = filter_factory.property("regionname".trim());
+                PropertyName nameProperty = filter_factory.property("name".trim());
                 Set<String> prefSet = new LinkedHashSet<>();
 
                 var earthquake1 = api.getEarthquake();
                 var hy = earthquake1.getHypocenter();
+                var pointMap = api.getScaleMap();
+
+                Platform.runLater(() -> {
+                    EarthquakeInfoTime.setText(earthquake1.getTime());
+                    EarthquakeInfoDepth.setText(String.valueOf(hy.getDepth()));
+                    EarthquakeInfoMagnitude.setText(String.valueOf(hy.getMagnitude()));
+                    EarthquakeInfoName.setText(String.valueOf(hy.getName()));
+
+                    var point = pointMap.entrySet().stream().toList().getLast();
+                    var scale = point.getKey();
+                    var value = point.getValue();
+                    var scaleText = new Text(scale.getName());
+                    scaleText.setFill(Color.WHITESMOKE);
+                    var pointText = new Text();
+                    pointText.setFill(Color.WHITESMOKE);
+                    pointText.setText(String.join(",", value.stream().map(EarthquakePointData::getAddr).toList()));
+                    pointText.wrappingWidthProperty().bind(
+                            EarthquakeInfo.widthProperty().subtract(20)
+                    );
+                    EarthquakeInfo.getChildren().addAll(scaleText, pointText);
+
+                });
 
                 Map<Color, List<Filter>> drawColorMap = new HashMap<>();
                 for (var entry : api.getScaleMap().entrySet()) {
@@ -193,14 +225,26 @@ public class WindowController implements EarthquakeAppEventListener {
                         String pref = point.getPref();
                         String addr = point.getAddr();
                         String addrSplit = "";
-                        if (addr.contains("市"))      addrSplit = addr.substring(0, addr.indexOf("市") + 1);
+                        if (addr.contains("区")) {
+                            addrSplit = addr.substring(2, addr.indexOf("区") + 1);
+                        }
+                        else if (addr.contains("市"))      addrSplit = addr.substring(0, addr.indexOf("市") + 1);
                         else if (addr.contains("町")) addrSplit = addr.substring(0, addr.indexOf("町") + 1);
                         else if (addr.contains("村")) addrSplit = addr.substring(0, addr.indexOf("村") + 1);
-                        else if (addr.contains("区")) addrSplit = addr.substring(0, addr.indexOf("区") + 1);
+                        //else if (addr.contains("区")) addrSplit = addr.substring(0, addr.indexOf("区") + 1);
 
-                        String format = (pref + addrSplit).trim();
+                        String format = (addrSplit).trim();
                         prefSet.add(pref.trim());
                         colorFilter.add(filter_factory.equals(nameProperty, filter_factory.literal(format)));
+
+                        if (scaleType == EarthquakeScaleType.THREE) {
+                            int hit = DrawMapBuilder.CITY_SOURCE
+                                    .getFeatures(filter_factory.equals(nameProperty, filter_factory.literal(format)))
+                                    .size();
+                            Main.APP_LOGGER.info("[Debug] " + scaleType.getName() + " addr=" + addr
+                                    + " format=" + format + " hit=" + hit + " color=" + scaleType.getColor());
+                        }
+
                     }
                 }
 
