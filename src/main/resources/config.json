@@ -2,5 +2,11 @@
   "font_name": "メイリオ",
   "window_opacity": 1.0,
   "pref_color": "0xFFFFFFFF",
-  "ocean_color": "0xFFFFFFFF"
+  "ocean_color": "0xFFFFFFFF",
+  "shape_file": {
+    "EEW_MAP_FILE": null,
+    "EEW_PREF_MAP_FILE": null,
+    "PREF_MAP_FILE": null,
+    "TSUNAMI_MAP_FILE": null
+  }
 }

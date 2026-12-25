@@ -4,12 +4,15 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.File;
+
 public class ConfigJsonData implements DeserializedJson {
 
     public String font_name;
     public float window_opacity;
     public String pref_color;
     public String ocean_color;
+    public ShapeFile shape_file;
 
     public ConfigJsonData() {
     }
@@ -47,5 +50,23 @@ public class ConfigJsonData implements DeserializedJson {
         } catch (IllegalArgumentException e) {
             return Color.WHITESMOKE;
         }
+    }
+
+    public ShapeFile getShapeFile() {
+        return shape_file;
+    }
+
+    public static class ShapeFile {
+        public String EEW_MAP_FILE;
+        public String EEW_PREF_MAP_FILE;
+        public String PREF_MAP_FILE;
+        public String TSUNAMI_MAP_FILE;
+        public String CITY_MAP_FILE;
+
+        public File getEEWMapFile() { return new File(EEW_MAP_FILE); }
+        public File getPrefMapFile() { return new File(PREF_MAP_FILE); }
+        public File getEEWPrefMapFile() { return new File(EEW_PREF_MAP_FILE); }
+        public File getTsunamiMapFile() { return new File(TSUNAMI_MAP_FILE); }
+        public File getCityMapFile() { return new File(CITY_MAP_FILE); }
     }
 }

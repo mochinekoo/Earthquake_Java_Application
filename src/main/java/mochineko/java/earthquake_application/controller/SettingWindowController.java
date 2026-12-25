@@ -10,12 +10,15 @@ import javafx.scene.control.ScrollBar;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import mochineko.java.earthquake_application.data.ConfigJsonData;
 import mochineko.java.earthquake_application.manager.JsonManager;
 import mochineko.java.earthquake_application.status.FileType;
 import mochineko.java.earthquake_application.window.ColorPickerWindow;
 import mochineko.java.earthquake_application.window.FontSelectWindow;
+
+import java.io.File;
 
 public class SettingWindowController {
 
@@ -27,7 +30,19 @@ public class SettingWindowController {
 
     public Color prefColor;
     public Color oceanColor;
-    public Button OceanColorSelectButton;
+    @FXML public Button OceanColorSelectButton;
+    @FXML public Button EEWPrefShapeSelectButton;
+    @FXML public Button PrefShapeSelectButton;
+    @FXML public Button CityShapeSelectButton;
+    @FXML public Button TsunamiShapeSelectButton;
+    @FXML public Button LocalEEWShapeSelectButton;
+
+    public File EEW_MAP_FILE = null;
+    public File EEW_PREF_MAP_FILE = null;
+    public File PREF_MAP_FILE = null;
+    public File TSUNAMI_MAP_FILE = null;
+    public File CITY_MAP_FILE = null;
+
 
     @FXML
     public void initialize() {
@@ -41,6 +56,12 @@ public class SettingWindowController {
 
         this.prefColor = Color.WHITE;
         this.oceanColor = Color.WHITE;
+
+        EEW_MAP_FILE = jsonData.shape_file.EEW_MAP_FILE != null ? jsonData.shape_file.getEEWMapFile() : null;
+        EEW_PREF_MAP_FILE = jsonData.shape_file.EEW_PREF_MAP_FILE != null ? jsonData.shape_file.getEEWPrefMapFile() : null;
+        PREF_MAP_FILE = jsonData.shape_file.PREF_MAP_FILE != null ? jsonData.shape_file.getPrefMapFile() : null;
+        TSUNAMI_MAP_FILE = jsonData.shape_file.TSUNAMI_MAP_FILE != null ? jsonData.shape_file.getTsunamiMapFile() : null;
+        CITY_MAP_FILE = jsonData.shape_file.CITY_MAP_FILE != null ? jsonData.shape_file.getCityMapFile() : null;
     }
 
     public void onClick(ActionEvent actionEvent) {
@@ -68,6 +89,46 @@ public class SettingWindowController {
                     this.oceanColor = window.getColorPicker().getValue();
                 });
                 colorPickerWindow.show();
+                break;
+            }
+            case "LocalEEWShapeSelectButton": {
+                var fileChose = new FileChooser();
+                var result = fileChose.showOpenDialog(null);
+                if (result != null) {
+                    EEW_MAP_FILE = result;
+                }
+                break;
+            }
+            case "EEWPrefShapeSelectButton": {
+                var fileChose = new FileChooser();
+                var result = fileChose.showOpenDialog(null);
+                if (result != null) {
+                    EEW_PREF_MAP_FILE = result;
+                }
+                break;
+            }
+            case "PrefShapeSelectButton": {
+                var fileChose = new FileChooser();
+                var result = fileChose.showOpenDialog(null);
+                if (result != null) {
+                    PREF_MAP_FILE = result;
+                }
+                break;
+            }
+            case "CityShapeSelectButton": {
+                var fileChose = new FileChooser();
+                var result = fileChose.showOpenDialog(null);
+                if (result != null) {
+                    CITY_MAP_FILE = result;
+                }
+                break;
+            }
+            case "TsunamiShapeSelectButton": {
+                var fileChose = new FileChooser();
+                var result = fileChose.showOpenDialog(null);
+                if (result != null) {
+                    TSUNAMI_MAP_FILE = result;
+                }
                 break;
             }
         }

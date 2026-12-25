@@ -1,5 +1,6 @@
 package mochineko.java.earthquake_application.window;
 
+import com.google.gson.JsonObject;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -45,6 +46,13 @@ public class SettingWindow extends Stage {
             json.addProperty("window_opacity", Float.valueOf(controller.MainWindowOpacityNowText.getText()));
             json.addProperty("pref_color", controller.prefColor.toString());
             json.addProperty("ocean_color", controller.oceanColor.toString());
+            JsonObject shapeFile = json.has("shape_file") ? json.getAsJsonObject("shape_file") : new JsonObject();
+            shapeFile.addProperty("EEW_MAP_FILE", controller.EEW_MAP_FILE.getPath());
+            shapeFile.addProperty("EEW_PREF_MAP_FILE", controller.EEW_PREF_MAP_FILE.getPath());
+            shapeFile.addProperty("PREF_MAP_FILE", controller.PREF_MAP_FILE.getPath());
+            shapeFile.addProperty("TSUNAMI_MAP_FILE", controller.TSUNAMI_MAP_FILE.getPath());
+            shapeFile.addProperty("CITY_MAP_FILE", controller.CITY_MAP_FILE.getPath());
+            json.add("shape_file", shapeFile);
             jsonManager.updateJson();
 
             Alert alert = new Alert(Alert.AlertType.INFORMATION);

@@ -29,4 +29,12 @@
     <Button maxWidth="Infinity" fx:id="PrefColorSelectButton" onAction="#onClick" text="都道府県の色を選択"></Button>
 
     <Button maxWidth="Infinity" fx:id="OceanColorSelectButton" onAction="#onClick" text="海の色を選択"></Button>
+
+    <Text text="シェイプファイルの設定"/>
+    <Button maxWidth="Infinity" fx:id="EEWPrefShapeSelectButton" text="府県予報区（緊急地震速報）：" onAction="#onClick"/>
+    <Button maxWidth="Infinity" fx:id="PrefShapeSelectButton" text="府県予報区：" onAction="#onClick"/>
+    <Button maxWidth="Infinity" fx:id="LocalEEWShapeSelectButton" text="細分区域：" onAction="#onClick"/>
+    <Button maxWidth="Infinity" fx:id="CityShapeSelectButton" text="市町村等：" onAction="#onClick"/>
+    <Button maxWidth="Infinity" fx:id="TsunamiShapeSelectButton" text="津波予報区：" onAction="#onClick"/>
+
 </VBox>

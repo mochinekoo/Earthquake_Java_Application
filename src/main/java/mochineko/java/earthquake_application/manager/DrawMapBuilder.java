@@ -3,6 +3,8 @@ package mochineko.java.earthquake_application.manager;
 import javafx.application.Platform;
 import javafx.scene.canvas.GraphicsContext;
 import mochineko.java.earthquake_application.Main;
+import mochineko.java.earthquake_application.data.ConfigJsonData;
+import mochineko.java.earthquake_application.status.FileType;
 import org.geotools.api.data.SimpleFeatureSource;
 import org.geotools.api.filter.Filter;
 import org.geotools.api.filter.FilterFactory;
@@ -27,23 +29,22 @@ public class DrawMapBuilder {
     private static final int MAP_HEIGHT = 600;
     private static final FilterFactory FILTER_FACTORY = CommonFactoryFinder.getFilterFactory();
 
-    public static final File EEW_MAP_FILE = new File(".\\src\\main\\resources\\GIS\\AreaForecastLocalE_GIS\\地震情報_細分区域.shp");
-    public static final File EEW_PREF_MAP_FILE = new File(".\\src\\main\\resources\\GIS\\AreaForecastLocalEEW_GIS\\緊急地震速報_府県予報区.shp");
-    public static final File PREF_MAP_FILE = new File(".\\src\\main\\resources\\GIS\\AreaForecastLocalM_prefecture_GIS\\府県予報区等.shp");
-    public static final File TSUNAMI_MAP_FILE = new File(".\\src\\main\\resources\\GIS\\AreaTsunami_GIS\\津波予報区.shp");
-    public static final File CITY_MAP_FILE = new File(".\\src\\main\\resources\\GIS\\AreaInformationCity_quake_GIS\\市町村等.shp");
-
     public static SimpleFeatureSource EEW_SOURCE;
     public static SimpleFeatureSource EEW_PREF_SOURCE;
     public static SimpleFeatureSource PREF_SOURCE;
     public static SimpleFeatureSource CITY_SOURCE;
+    public static SimpleFeatureSource TSUNAMI_SOURCE;
 
     public static void Init() {
         try {
-            EEW_SOURCE = MapBuilder.getFileFeatureSource(EEW_MAP_FILE);
-            EEW_PREF_SOURCE = MapBuilder.getFileFeatureSource(EEW_PREF_MAP_FILE);
-            PREF_SOURCE = MapBuilder.getFileFeatureSource(PREF_MAP_FILE);
-            CITY_SOURCE = MapBuilder.getFileFeatureSource(CITY_MAP_FILE);
+            var jsonManager = JsonManager.getInstance(FileType.CONFIG);
+            ConfigJsonData jsonData = (ConfigJsonData) jsonManager.getDeserializedJson();
+            var shapePath = jsonData.getShapeFile();
+            EEW_SOURCE = MapBuilder.getFileFeatureSource(shapePath.getEEWMapFile());
+            EEW_PREF_SOURCE = MapBuilder.getFileFeatureSource(shapePath.getEEWPrefMapFile());
+            PREF_SOURCE = MapBuilder.getFileFeatureSource(shapePath.getPrefMapFile());
+            CITY_SOURCE = MapBuilder.getFileFeatureSource(shapePath.getCityMapFile());
+            TSUNAMI_SOURCE = MapBuilder.getFileFeatureSource(shapePath.getTsunamiMapFile());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
