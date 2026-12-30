@@ -9,7 +9,7 @@
       fx:controller="mochineko.java.earthquake_application.controller.EarthquakeHistoryWindowController"
       prefHeight="400.0" prefWidth="600.0">
 
-    <ScrollPane>
+    <ScrollPane VBox.vgrow="ALWAYS" fitToWidth="true">
         <VBox fx:id="EarthquakeHistoryBox" prefHeight="400.0" prefWidth="600.0">
 
         </VBox>

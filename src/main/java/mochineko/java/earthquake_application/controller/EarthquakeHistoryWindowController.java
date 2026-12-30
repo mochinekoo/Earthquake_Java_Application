@@ -27,7 +27,7 @@ public class EarthquakeHistoryWindowController implements EarthquakeAppEventList
 
         Platform.runLater(() -> {
             var child = EarthquakeHistoryBox.getChildren();
-            child.add(0, EarthquakeHistoryWindow.createEarthquakeVBox(api.getEarthquake()));
+            child.add(0, EarthquakeHistoryWindow.createEarthquakeBox(api.getEarthquake()));
         });
     }
 }

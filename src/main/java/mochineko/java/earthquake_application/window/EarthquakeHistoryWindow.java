@@ -3,27 +3,21 @@ package mochineko.java.earthquake_application.window;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
+import javafx.scene.layout.*;
 import javafx.scene.text.Text;
+import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
-import mochineko.java.earthquake_application.Main;
 import mochineko.java.earthquake_application.api.P2PEarthquakeAPI;
 import mochineko.java.earthquake_application.controller.EarthquakeHistoryWindowController;
 import mochineko.java.earthquake_application.data.ConfigJsonData;
 import mochineko.java.earthquake_application.data.EarthquakeHypocenterData;
 import mochineko.java.earthquake_application.data.EarthquakeInfoData;
 import mochineko.java.earthquake_application.manager.JsonManager;
-import mochineko.java.earthquake_application.status.EarthquakeScaleType;
 import mochineko.java.earthquake_application.status.FileType;
 
-import java.awt.*;
 import java.io.IOException;
 
 public class EarthquakeHistoryWindow extends Stage  {
@@ -57,15 +51,15 @@ public class EarthquakeHistoryWindow extends Stage  {
                 var apiList = P2PEarthquakeAPI.GetAPI();
                 Platform.runLater(() -> {
                     for (var api : apiList) {
-                        VBox vBox = createEarthquakeVBox(api.getEarthquake());
-                        controller.EarthquakeHistoryBox.getChildren().add(vBox);
+                        var box = createEarthquakeBox(api.getEarthquake());
+                        controller.EarthquakeHistoryBox.getChildren().add(box);
                     }
                 });
             }
         }.start();
     }
 
-    public static VBox createEarthquakeVBox(EarthquakeInfoData infoData) {
+    public static Pane createEarthquakeBox(EarthquakeInfoData infoData) {
         var jsonManager = JsonManager.getInstance(FileType.CONFIG);
         ConfigJsonData jsonData = (ConfigJsonData) jsonManager.getDeserializedJson();
         var font = jsonData.getFont();
@@ -80,25 +74,42 @@ public class EarthquakeHistoryWindow extends Stage  {
         var depth = hypocenterData.getDepth();
         var color = maxScale.getColor();
 
+        var rootBox = new HBox();
+        VBox.setMargin(rootBox, new Insets(0.0f, 0.0f, 10.0f, 0.0f));
+        HBox.setHgrow(rootBox, Priority.ALWAYS);
+        rootBox.setBackground(Background.fill(color));
         VBox vBox = new VBox();
-        VBox.setMargin(vBox, new Insets(0.0f, 0.0f, 10.0f, 0.0f));
-        vBox.setBackground(Background.fill(color));
-        var timeText = new Text();
-        timeText.setFont(font);
-        timeText.setText(time);
-        var nameText = new Text();
-        nameText.setFont(font);
-        nameText.setText(name);
-        var magnitudeText = new Text();
-        magnitudeText.setFont(font);
-        magnitudeText.setText(String.valueOf(magnitude));
-        var depthText = new Text();
-        depthText.setFont(font);
-        depthText.setText(String.valueOf(depth));
+        HBox.setMargin(vBox, new Insets(5.0f, 5.0f, 5.0f, 5.0f));
+        {
+            var timeText = new Text();
+            timeText.setFont(font);
+            timeText.setText(time);
+            var nameText = new Text();
+            nameText.setFont(font);
+            nameText.setText(name);
+            var magnitudeText = new Text();
+            magnitudeText.setFont(font);
+            magnitudeText.setText(String.valueOf(magnitude));
+            var depthText = new Text();
+            depthText.setFont(font);
+            depthText.setText(depth + "km");
+            vBox.getChildren().addAll(nameText, magnitudeText, depthText);
+        }
+        var rightBox = new VBox();
+        HBox.setMargin(rightBox, new Insets(5.0f, 5.0f, 5.0f, 5.0f));
+        rightBox.setAlignment(Pos.CENTER_RIGHT);
+        HBox.setHgrow(rightBox, Priority.ALWAYS);
+        rightBox.setMaxWidth(Double.MAX_VALUE);
+        {
+            var scaleText = new Text();
+            scaleText.setText("最大震度" + infoData.getMaxScaleType().getShortName());
+            scaleText.setFont(font);
+            rightBox.getChildren().addAll(scaleText);
+        }
 
-        vBox.getChildren().addAll(nameText, magnitudeText, depthText);
+        rootBox.getChildren().addAll(vBox, rightBox);
 
-        return vBox;
+        return rootBox;
     }
 
 }

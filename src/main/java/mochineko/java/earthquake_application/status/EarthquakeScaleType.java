@@ -6,18 +6,18 @@ import java.util.stream.Collectors;
 
 public enum EarthquakeScaleType {
 
-    ZERO("震度0", Color.WHITE),
-    ONE("震度1", Color.GRAY),
-    TWO("震度2", Color.rgb(30, 110, 230)),
-    THREE("震度3", Color.rgb(139, 233, 24)),
-    FOUR("震度4", Color.rgb(247, 247, 98)),
-    FIVE_LOW("震度5弱", Color.rgb(252, 150, 47)),
-    FIVE_HIGH("震度5強", Color.rgb(211, 105, 0)),
-    SIX_LOW("震度6弱", Color.rgb(253, 67, 67)),
-    SIX_HIGH("震度6強", Color.rgb(232, 0, 0)),
-    SEVEN("震度7", Color.rgb(137, 0, 45)),
-    NODATA("震度5弱以上と推定", Color.WHITE),
-    UNKNOWN("不明", Color.WHITE);
+    ZERO("震度0", "0", Color.WHITE),
+    ONE("震度1", "1", Color.GRAY),
+    TWO("震度2", "2", Color.rgb(30, 110, 230)),
+    THREE("震度3", "3", Color.rgb(139, 233, 24)),
+    FOUR("震度4", "4", Color.rgb(247, 247, 98)),
+    FIVE_LOW("震度5弱", "5弱", Color.rgb(252, 150, 47)),
+    FIVE_HIGH("震度5強", "5強", Color.rgb(211, 105, 0)),
+    SIX_LOW("震度6弱", "6弱", Color.rgb(253, 67, 67)),
+    SIX_HIGH("震度6強", "6強", Color.rgb(232, 0, 0)),
+    SEVEN("震度7", "7", Color.rgb(137, 0, 45)),
+    NODATA("震度5弱以上と推定", "5弱以上と推定", Color.WHITE),
+    UNKNOWN("不明", "不明", Color.WHITE);
 
     private static final Map<Integer, EarthquakeScaleType> p2pAPI_convert = Map.ofEntries(
             Map.entry(-1, UNKNOWN),
@@ -34,10 +34,12 @@ public enum EarthquakeScaleType {
     );
 
     private final String name;
+    private final String shortName;
     private final Color color;
 
-    EarthquakeScaleType(String name, Color color) {
+    EarthquakeScaleType(String name, String shortName, Color color) {
         this.name = name;
+        this.shortName = shortName;
         this.color = color;
     }
 
@@ -59,4 +61,7 @@ public enum EarthquakeScaleType {
         return color;
     }
 
+    public String getShortName() {
+        return shortName;
+    }
 }
