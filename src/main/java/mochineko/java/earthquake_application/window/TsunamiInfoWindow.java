@@ -4,7 +4,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import mochineko.java.earthquake_application.WindowController;
 import mochineko.java.earthquake_application.controller.TsunamiInfoWindowController;
 
 import java.io.IOException;
