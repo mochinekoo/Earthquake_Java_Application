@@ -1,11 +1,14 @@
 package mochineko.java.earthquake_application.window;
 
 import javafx.application.Platform;
+import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Cursor;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextAlignment;
@@ -44,19 +47,6 @@ public class EarthquakeHistoryWindow extends Stage  {
         setScene(scene);
         show();
         this.controller = fxmlLoader.getController();
-
-        new Thread() {
-            @Override
-            public void run() {
-                var apiList = P2PEarthquakeAPI.GetAPI();
-                Platform.runLater(() -> {
-                    for (var api : apiList) {
-                        var box = createEarthquakeBox(api.getEarthquake());
-                        controller.EarthquakeHistoryBox.getChildren().add(box);
-                    }
-                });
-            }
-        }.start();
     }
 
     public static Pane createEarthquakeBox(EarthquakeInfoData infoData) {
@@ -75,6 +65,19 @@ public class EarthquakeHistoryWindow extends Stage  {
         var color = maxScale.getColor();
 
         var rootBox = new HBox();
+        rootBox.setOnMouseEntered((mouseEvent) -> {
+            if ((mouseEvent.getSource() instanceof Pane source)) {
+                var scene = source.getScene();
+                scene.setCursor(Cursor.HAND);
+            }
+        });
+        rootBox.setOnMouseExited((mouseEvent) -> {
+            if ((mouseEvent.getSource() instanceof Pane source)) {
+                var scene = source.getScene();
+                scene.setCursor(Cursor.DEFAULT);
+            }
+        });
+
         VBox.setMargin(rootBox, new Insets(0.0f, 0.0f, 10.0f, 0.0f));
         HBox.setHgrow(rootBox, Priority.ALWAYS);
         rootBox.setBackground(Background.fill(color));
