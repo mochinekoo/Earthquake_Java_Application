@@ -16,12 +16,10 @@ import java.io.IOException;
 
 public class EarthquakeLayout extends StackPane {
 
-    private final Stage parentStage;
     private EarthquakeLayoutController controller;
 
-    public EarthquakeLayout(Stage parentStage) {
+    public EarthquakeLayout() {
         init();
-        this.parentStage = parentStage;
 
     }
 
@@ -39,7 +37,4 @@ public class EarthquakeLayout extends StackPane {
         this.controller = fxmlLoader.getController();
     }
 
-    public Stage getParentStage() {
-        return parentStage;
-    }
 }

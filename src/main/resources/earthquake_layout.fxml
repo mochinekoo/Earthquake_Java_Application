@@ -13,7 +13,7 @@
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="mochineko.java.earthquake_application.controller.EarthquakeLayoutController"
             fx:id="WindowPane" minWidth="0.0" maxWidth="Infinity" minHeight="0.0" maxHeight="Infinity" VBox.vgrow="ALWAYS">
-    <Canvas fx:id="mapCanvas" width="1280" height="720" pickOnBounds="true" StackPane.alignment="CENTER_LEFT" VBox.vgrow="ALWAYS"/>
+    <Canvas fx:id="mapCanvas" width="1280" height="720" pickOnBounds="false" StackPane.alignment="CENTER_LEFT" VBox.vgrow="ALWAYS"/>
     <!-- <ImageView fx:id="windowViewImage" fitHeight="342.0" fitWidth="583.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER_LEFT" VBox.vgrow="ALWAYS" /> -->
     <VBox maxWidth="100" StackPane.alignment="TOP_RIGHT" style="-fx-background-radius: 12px; -fx-background-color: #2f3133; -fx-padding: 10;">
         <StackPane.margin>

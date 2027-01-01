@@ -11,6 +11,7 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.*;
 import javafx.scene.layout.Background;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -21,6 +22,7 @@ import mochineko.java.earthquake_application.data.ConfigJsonData;
 import mochineko.java.earthquake_application.data.EarthquakePointData;
 import mochineko.java.earthquake_application.layout.EarthquakeLayout;
 import mochineko.java.earthquake_application.manager.*;
+import mochineko.java.earthquake_application.status.DrawLayoutType;
 import mochineko.java.earthquake_application.status.EarthquakeEventType;
 import mochineko.java.earthquake_application.status.EarthquakeScaleType;
 import mochineko.java.earthquake_application.status.FileType;
@@ -43,6 +45,8 @@ public class HomeWindowController implements EarthquakeAppEventListener {
     private static final FilterFactory filter_factory = CommonFactoryFinder.getFilterFactory();
     public static final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
+    private Map<DrawLayoutType, Pane> drawlayoutTypeMap = new HashMap<>();
+
     public Menu fileMenu;
     public MenuItem closeMenuItem;
     // public ImageView windowViewImage;
@@ -51,10 +55,24 @@ public class HomeWindowController implements EarthquakeAppEventListener {
     public MenuBar MenuBar;
     public MenuItem settingMenuItem;
     public StackPane WindowPane;
+    public Menu showMenu;
+    public RadioMenuItem showEarthquakeMap;
+    public RadioMenuItem showTsunamiMap;
 
     @FXML
     public void initialize() {
+        ToggleGroup toggleGroup = new ToggleGroup();
+        showEarthquakeMap.setToggleGroup(toggleGroup);
+        showEarthquakeMap.setSelected(true);
+        showTsunamiMap.setToggleGroup(toggleGroup);
+    }
 
+    public void setDrawLayout(DrawLayoutType type) {
+        WindowPane.getChildren().clear();
+        if (!drawlayoutTypeMap.containsKey(type)) {
+            drawlayoutTypeMap.put(type, type.createLayout());
+        }
+        WindowPane.getChildren().add(drawlayoutTypeMap.get(type));
     }
 
     @FXML
@@ -73,6 +91,15 @@ public class HomeWindowController implements EarthquakeAppEventListener {
                 }
                 else if (menuText.equalsIgnoreCase("閉じる")) {
                     System.exit(0);
+                }
+                break;
+            }
+            case "表示": {
+                if (menuText.equalsIgnoreCase("地震情報")) {
+                    setDrawLayout(DrawLayoutType.EARTHQUAKE);
+                }
+                else if (menuText.equalsIgnoreCase("津波情報")) {
+                    setDrawLayout(DrawLayoutType.TSUNAMI);
                 }
                 break;
             }

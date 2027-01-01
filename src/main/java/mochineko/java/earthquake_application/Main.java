@@ -13,10 +13,10 @@ import mochineko.java.earthquake_application.data.ConfigJsonData;
 import mochineko.java.earthquake_application.layout.EarthquakeLayout;
 import mochineko.java.earthquake_application.manager.EventManager;
 import mochineko.java.earthquake_application.manager.JsonManager;
+import mochineko.java.earthquake_application.status.DrawLayoutType;
 import mochineko.java.earthquake_application.status.EarthquakeEventType;
 import mochineko.java.earthquake_application.status.FileType;
 import mochineko.java.earthquake_application.window.EarthquakeHistoryWindow;
-import mochineko.java.earthquake_application.window.TsunamiInfoWindow;
 
 import java.io.IOException;
 import java.util.logging.Logger;
@@ -63,10 +63,10 @@ public class Main extends Application {
         stage.show();
         // controller.windowViewImage.fitWidthProperty().bind(scene.widthProperty());
         // controller.windowViewImage.fitHeightProperty().bind(scene.heightProperty());
-        new TsunamiInfoWindow(stage);
         new EarthquakeHistoryWindow(stage);
 
-        controller.WindowPane.getChildren().add(new EarthquakeLayout(stage));
+        //controller.WindowPane.getChildren().add(new EarthquakeLayout(stage));
+        controller.setDrawLayout(DrawLayoutType.EARTHQUAKE);
 
         stage.widthProperty().addListener((listener, oldValue, newValue) -> {
             float diff = Math.abs(oldValue.floatValue() - newValue.floatValue());
