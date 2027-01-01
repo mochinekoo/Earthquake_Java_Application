@@ -6,7 +6,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
-import mochineko.java.earthquake_application.controller.SettingWindowController;
+import mochineko.java.earthquake_application.controller.window.SettingWindowController;
 import mochineko.java.earthquake_application.manager.JsonManager;
 import mochineko.java.earthquake_application.status.FileType;
 
@@ -26,7 +26,7 @@ public class SettingWindow extends Stage {
     }
 
     public void initWindow() {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/setting_window.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/window/setting_window.fxml"));
         Parent parent = null;
         try {
             parent = fxmlLoader.load();

@@ -3,15 +3,10 @@ package mochineko.java.earthquake_application.window;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.stage.Stage;
-import mochineko.java.earthquake_application.controller.FontSelectWindowController;
-import mochineko.java.earthquake_application.manager.JsonManager;
-import mochineko.java.earthquake_application.status.FileType;
+import mochineko.java.earthquake_application.controller.window.FontSelectWindowController;
 
-import java.awt.*;
 import java.io.IOException;
-import java.util.Arrays;
 
 public class FontSelectWindow extends Stage {
 
@@ -27,7 +22,7 @@ public class FontSelectWindow extends Stage {
     }
 
     public void initWindow() {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fontselect_window.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/window/fontselect_window.fxml"));
         Parent parent = null;
         try {
             parent = fxmlLoader.load();

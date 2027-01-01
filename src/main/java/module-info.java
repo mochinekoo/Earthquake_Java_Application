@@ -20,6 +20,10 @@ module mochineko.java.earthquake_application {
     exports mochineko.java.earthquake_application;
     exports mochineko.java.earthquake_application.data;
     opens mochineko.java.earthquake_application.controller to javafx.fxml;
+    exports mochineko.java.earthquake_application.controller.layout;
     exports mochineko.java.earthquake_application.controller;
     exports mochineko.java.earthquake_application.window;
+    exports mochineko.java.earthquake_application.controller.window;
+    opens mochineko.java.earthquake_application.controller.window to javafx.fxml;
+    opens mochineko.java.earthquake_application.controller.layout to javafx.fxml;
 }

@@ -1,16 +1,8 @@
 package mochineko.java.earthquake_application.layout;
 
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
-import javafx.stage.Stage;
-import mochineko.java.earthquake_application.Main;
-import mochineko.java.earthquake_application.controller.EarthquakeLayoutController;
-import mochineko.java.earthquake_application.manager.EventManager;
-import mochineko.java.earthquake_application.status.EarthquakeEventType;
+import mochineko.java.earthquake_application.controller.layout.EarthquakeLayoutController;
 
 import java.io.IOException;
 
@@ -28,7 +20,7 @@ public class EarthquakeLayout extends StackPane {
     }
 
     public void initWindow() {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/earthquake_layout.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/layout/earthquake_layout.fxml"));
         try {
             getChildren().add(fxmlLoader.load());
         } catch (IOException e) {

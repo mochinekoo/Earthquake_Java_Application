@@ -1,18 +1,12 @@
-package mochineko.java.earthquake_application.controller;
+package mochineko.java.earthquake_application.controller.window;
 
 import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ColorPicker;
 import javafx.scene.control.ScrollBar;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
-import javafx.stage.Stage;
 import mochineko.java.earthquake_application.data.ConfigJsonData;
 import mochineko.java.earthquake_application.manager.JsonManager;
 import mochineko.java.earthquake_application.status.FileType;

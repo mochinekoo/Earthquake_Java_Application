@@ -10,7 +10,7 @@
 <?import javafx.scene.text.Text?>
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
-      fx:controller="mochineko.java.earthquake_application.controller.SettingWindowController"
+      fx:controller="mochineko.java.earthquake_application.controller.window.SettingWindowController"
       prefHeight="400.0" prefWidth="600.0">
 
     <ScrollPane>

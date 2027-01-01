@@ -1,9 +1,8 @@
 package mochineko.java.earthquake_application.manager;
 
 import mochineko.java.earthquake_application.api.P2PEarthquakeAPI;
-import mochineko.java.earthquake_application.controller.EarthquakeLayoutController;
+import mochineko.java.earthquake_application.controller.layout.EarthquakeLayoutController;
 import mochineko.java.earthquake_application.status.EarthquakeEventType;
-import mochineko.java.earthquake_application.status.EarthquakeScaleType;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.*;

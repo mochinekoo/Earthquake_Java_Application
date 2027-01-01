@@ -1,4 +1,4 @@
-package mochineko.java.earthquake_application.controller;
+package mochineko.java.earthquake_application.controller.window;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;

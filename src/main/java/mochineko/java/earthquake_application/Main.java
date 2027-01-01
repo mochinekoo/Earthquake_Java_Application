@@ -8,9 +8,8 @@ import javafx.scene.control.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import mochineko.java.earthquake_application.controller.HomeWindowController;
+import mochineko.java.earthquake_application.controller.window.HomeWindowController;
 import mochineko.java.earthquake_application.data.ConfigJsonData;
-import mochineko.java.earthquake_application.layout.EarthquakeLayout;
 import mochineko.java.earthquake_application.manager.EventManager;
 import mochineko.java.earthquake_application.manager.JsonManager;
 import mochineko.java.earthquake_application.status.DrawLayoutType;
@@ -51,7 +50,7 @@ public class Main extends Application {
     public void initWindow(Stage stage) throws IOException {
         var jsonManager = JsonManager.getInstance(FileType.CONFIG);
         ConfigJsonData jsonData = (ConfigJsonData) jsonManager.getDeserializedJson();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/mainWindow.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/window/mainWindow.fxml"));
         Parent parent = fxmlLoader.load();
         this.controller = fxmlLoader.getController();
         Scene scene = new Scene(parent, DEFAULT_WIDTH, DEFAULT_HEIGHT);

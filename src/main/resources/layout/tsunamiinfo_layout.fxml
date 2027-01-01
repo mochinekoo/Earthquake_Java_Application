@@ -9,7 +9,7 @@
 <?import javafx.scene.canvas.Canvas?>
 <StackPane xmlns="http://javafx.com/javafx"
            xmlns:fx="http://javafx.com/fxml"
-           fx:controller="mochineko.java.earthquake_application.controller.TsunamiInfoLayoutController"
+           fx:controller="mochineko.java.earthquake_application.controller.layout.TsunamiInfoLayoutController"
            fx:id="WindowPane" minWidth="0.0" maxWidth="Infinity" minHeight="0.0" maxHeight="Infinity" VBox.vgrow="ALWAYS">
     <Canvas fx:id="mapCanvas" width="1280" height="720" pickOnBounds="false" StackPane.alignment="CENTER_LEFT" VBox.vgrow="ALWAYS"/>
 </StackPane>

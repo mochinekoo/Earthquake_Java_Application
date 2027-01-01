@@ -1,4 +1,4 @@
-package mochineko.java.earthquake_application.controller;
+package mochineko.java.earthquake_application.controller.layout;
 
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;

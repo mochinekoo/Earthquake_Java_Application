@@ -1,4 +1,4 @@
-package mochineko.java.earthquake_application.controller;
+package mochineko.java.earthquake_application.controller.layout;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;

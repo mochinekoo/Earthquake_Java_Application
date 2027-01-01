@@ -11,7 +11,7 @@
 <?import javafx.scene.text.Text?>
 <StackPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="mochineko.java.earthquake_application.controller.EarthquakeLayoutController"
+            fx:controller="mochineko.java.earthquake_application.controller.layout.EarthquakeLayoutController"
             fx:id="WindowPane" minWidth="0.0" maxWidth="Infinity" minHeight="0.0" maxHeight="Infinity" VBox.vgrow="ALWAYS">
     <Canvas fx:id="mapCanvas" width="1280" height="720" pickOnBounds="false" StackPane.alignment="CENTER_LEFT" VBox.vgrow="ALWAYS"/>
     <!-- <ImageView fx:id="windowViewImage" fitHeight="342.0" fitWidth="583.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER_LEFT" VBox.vgrow="ALWAYS" /> -->

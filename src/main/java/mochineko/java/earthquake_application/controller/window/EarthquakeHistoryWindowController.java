@@ -1,14 +1,10 @@
-package mochineko.java.earthquake_application.controller;
+package mochineko.java.earthquake_application.controller.window;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.scene.Cursor;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 import mochineko.java.earthquake_application.Main;
 import mochineko.java.earthquake_application.api.P2PEarthquakeAPI;
-import mochineko.java.earthquake_application.data.EarthquakeInfoData;
 import mochineko.java.earthquake_application.manager.EarthquakeAppEvent;
 import mochineko.java.earthquake_application.manager.EarthquakeAppEventListener;
 import mochineko.java.earthquake_application.manager.EventManager;

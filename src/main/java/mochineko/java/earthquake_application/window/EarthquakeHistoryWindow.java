@@ -1,20 +1,15 @@
 package mochineko.java.earthquake_application.window;
 
-import javafx.application.Platform;
-import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import javafx.scene.text.Text;
-import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
-import mochineko.java.earthquake_application.api.P2PEarthquakeAPI;
-import mochineko.java.earthquake_application.controller.EarthquakeHistoryWindowController;
+import mochineko.java.earthquake_application.controller.window.EarthquakeHistoryWindowController;
 import mochineko.java.earthquake_application.data.ConfigJsonData;
 import mochineko.java.earthquake_application.data.EarthquakeHypocenterData;
 import mochineko.java.earthquake_application.data.EarthquakeInfoData;
@@ -40,7 +35,7 @@ public class EarthquakeHistoryWindow extends Stage  {
     }
 
     public void initWindow() throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/earthquakehistory_window.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/window/earthquakehistory_window.fxml"));
         Parent parent = fxmlLoader.load();
         Scene scene = new Scene(parent, 320, 240);
         setTitle("過去の地震情報");
