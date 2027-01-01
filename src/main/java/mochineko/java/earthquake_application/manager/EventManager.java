@@ -1,6 +1,7 @@
 package mochineko.java.earthquake_application.manager;
 
 import mochineko.java.earthquake_application.api.P2PEarthquakeAPI;
+import mochineko.java.earthquake_application.controller.EarthquakeLayoutController;
 import mochineko.java.earthquake_application.status.EarthquakeEventType;
 import mochineko.java.earthquake_application.status.EarthquakeScaleType;
 
@@ -14,6 +15,7 @@ public class EventManager {
 
     public static void initEvent() {
         eventList.put(EarthquakeEventType.WEBSOCK_UPDATE, Arrays.asList(P2PEarthquakeAPI.class));
+        eventList.put(EarthquakeEventType.DRAW_REQUIRED, Arrays.asList(EarthquakeLayoutController.class));
     }
 
     public static void addListener(EarthquakeAppEventListener listener) {

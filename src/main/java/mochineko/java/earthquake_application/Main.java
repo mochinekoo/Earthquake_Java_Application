@@ -10,8 +10,10 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import mochineko.java.earthquake_application.controller.HomeWindowController;
 import mochineko.java.earthquake_application.data.ConfigJsonData;
+import mochineko.java.earthquake_application.layout.EarthquakeLayout;
 import mochineko.java.earthquake_application.manager.EventManager;
 import mochineko.java.earthquake_application.manager.JsonManager;
+import mochineko.java.earthquake_application.status.EarthquakeEventType;
 import mochineko.java.earthquake_application.status.FileType;
 import mochineko.java.earthquake_application.window.EarthquakeHistoryWindow;
 import mochineko.java.earthquake_application.window.TsunamiInfoWindow;
@@ -51,6 +53,7 @@ public class Main extends Application {
         ConfigJsonData jsonData = (ConfigJsonData) jsonManager.getDeserializedJson();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/mainWindow.fxml"));
         Parent parent = fxmlLoader.load();
+        this.controller = fxmlLoader.getController();
         Scene scene = new Scene(parent, DEFAULT_WIDTH, DEFAULT_HEIGHT);
         scene.setFill(Color.rgb(255, 255, 255, jsonData.getWindowOpacity()));
         //parent.setStyle("-fx-background-color: transparent;");
@@ -58,23 +61,26 @@ public class Main extends Application {
         stage.setTitle("メインウィンドウ");
         stage.setScene(scene);
         stage.show();
-        this.controller = fxmlLoader.getController();
         // controller.windowViewImage.fitWidthProperty().bind(scene.widthProperty());
         // controller.windowViewImage.fitHeightProperty().bind(scene.heightProperty());
         new TsunamiInfoWindow(stage);
         new EarthquakeHistoryWindow(stage);
 
-        stage.widthProperty().addListener((observable, oldValue, newValue) -> {
+        controller.WindowPane.getChildren().add(new EarthquakeLayout(stage));
+
+        stage.widthProperty().addListener((listener, oldValue, newValue) -> {
             float diff = Math.abs(oldValue.floatValue() - newValue.floatValue());
             if (diff < 1.0) return;
-            APP_LOGGER.info("幅が変更されたため、再描画しています...");
-            this.controller.redraw();
+            Main.APP_LOGGER.info("幅が変更されたため、再描画しています...");
+            //controller.redraw();
+            EventManager.callEvent(EarthquakeEventType.DRAW_REQUIRED);
         });
         stage.heightProperty().addListener((observable, oldValue, newValue) -> {
             float diff = Math.abs(oldValue.floatValue() - newValue.floatValue());
             if (diff < 1.0) return;
-            APP_LOGGER.info("高さが変更されたため、再描画しています...");
-            this.controller.redraw();
+            Main.APP_LOGGER.info("高さが変更されたため、再描画しています...");
+            //controller.redraw();
+            EventManager.callEvent(EarthquakeEventType.DRAW_REQUIRED);
         });
     }
 
