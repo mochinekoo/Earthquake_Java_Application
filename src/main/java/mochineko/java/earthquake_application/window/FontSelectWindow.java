@@ -17,7 +17,7 @@ public class FontSelectWindow extends Stage {
 
     private FontSelectWindowController controller;
 
-    public FontSelectWindow(Stage parentStage) {
+    public FontSelectWindow() {
         init();
     }
 
@@ -41,17 +41,6 @@ public class FontSelectWindow extends Stage {
     }
 
     public void initEvent() {
-        setOnCloseRequest(e -> {
-            var jsonManager = JsonManager.getInstance(FileType.CONFIG);
-            var json = jsonManager.getRawElement().getAsJsonObject();
-            json.addProperty("font_name", controller.FontNameField.getText());
-            jsonManager.updateJson();
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("情報");
-            alert.setHeaderText("フォントが変更されました");
-            alert.setContentText("変更を有効にするにはアプリの再起動が必要です");
-            alert.showAndWait();
-        });
     }
 
     public FontSelectWindowController getController() {

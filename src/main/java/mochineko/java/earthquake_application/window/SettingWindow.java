@@ -43,6 +43,7 @@ public class SettingWindow extends Stage {
         setOnCloseRequest(event -> {
             var jsonManager = JsonManager.getInstance(FileType.CONFIG);
             var json = jsonManager.getRawElement().getAsJsonObject();
+            json.addProperty("font_name", controller.fontName);
             json.addProperty("window_opacity", Float.valueOf(controller.MainWindowOpacityNowText.getText()));
             json.addProperty("pref_color", controller.prefColor.toString());
             json.addProperty("ocean_color", controller.oceanColor.toString());

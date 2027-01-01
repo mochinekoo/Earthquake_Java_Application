@@ -4,6 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.control.ScrollBar;
@@ -30,6 +31,7 @@ public class SettingWindowController {
 
     public Color prefColor;
     public Color oceanColor;
+    public String fontName;
     @FXML public Button OceanColorSelectButton;
     @FXML public Button EEWPrefShapeSelectButton;
     @FXML public Button PrefShapeSelectButton;
@@ -70,7 +72,12 @@ public class SettingWindowController {
         if (!(source instanceof Button button)) return;
         switch (button.getId()) {
             case "FontSelectButton": {
-                new FontSelectWindow(null).show();
+                var fontWindow = new FontSelectWindow();
+                fontWindow.setOnCloseRequest((value) -> {
+                    var controller = fontWindow.getController();
+                    this.fontName = controller.FontNameField.getText();
+                });
+                fontWindow.show();
                 break;
             }
             case "PrefColorSelectButton": {
