@@ -159,8 +159,7 @@ public class EarthquakeLayoutController implements EarthquakeAppEventListener {
                 new Thread(() -> {
                     long t = System.nanoTime();
                     PropertyName nameProperty = filter_factory.property("regionname".trim());
-                    //initDrawMap(api);
-                    EventManager.callEvent(EarthquakeEventType.WEBSOCK_UPDATE, api);
+                    initDrawMap(api);
                 }).start();
 
                 return null;
